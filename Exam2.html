@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam 2 - CBSE Class 10 AI Case-Based Assessment | Communication Skills-II</title>
+  
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --bg-black: #000000;
+      --bg-surface: #0a0a0a;
+      --bg-card: #0d0d0d;
+      --card-border: rgba(255, 255, 255, 0.14);
+      --card-border-hover: #38bdf8;
+      --passage-bg: #121212;
+      --text-white: #ffffff;
+      --text-main: #ededed;
+      --text-muted: #888888;
+      --accent-cyan: #38bdf8;
+      --accent-purple: #a855f7;
+      --correct: #22c55e;
+      --correct-bg: rgba(34, 197, 94, 0.12);
+      --correct-border: #22c55e;
+      --incorrect: #ef4444;
+      --incorrect-bg: rgba(239, 68, 68, 0.12);
+      --incorrect-border: #ef4444;
+      --option-bg: #0f0f0f;
+      --option-hover: #181818;
+    }
+
+    /* ZERO BORDER RADIUS ENFORCED GLOBALLY */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        linear-gradient(to bottom, #000000 0%, #050505 100%);
+      background-attachment: fixed;
+    }
+
+    /* Top Announcement Banner */
+    .top-banner {
+      background: linear-gradient(90deg, #10b981 0%, #06b6d4 50%, #6366f1 100%);
+      color: #000000;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .top-banner .badge-pill {
+      background: #000000;
+      color: #ffffff;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* Navigation Bar */
+    .site-nav {
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-white);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-mark {
+      background: #ffffff;
+      color: #000000;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    /* Header Nav Tabs */
+    .nav-links-menu {
+      display: flex;
+      align-items: center;
+      background: #0f0f0f;
+      padding: 3px;
+      border: 1px solid var(--card-border);
+      gap: 2px;
+    }
+
+    .nav-item-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 20px;
+      transition: all 0.15s ease-in-out;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav-item-link:hover {
+      color: var(--text-white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-item-link.active {
+      background: #ffffff;
+      color: #000000;
+      font-weight: 700;
+    }
+
+    .nav-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .status-pill {
+      background: transparent;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-indicator-dot {
+      width: 7px;
+      height: 7px;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    /* Main Container Workspace */
+    .page-main-wrap {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .exam-sharp-card {
+      width: 100%;
+      max-width: 900px;
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+      position: relative;
+    }
+
+    .exam-top-meta {
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 18px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pill-tags-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .tag-sharp {
+      background: #141414;
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tag-sharp-shuffle {
+      background: #141414;
+      color: var(--accent-purple);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .progress-count-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: #1a1a1a;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #38bdf8;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Passage Box (Zero Radius) */
+    .passage-block {
+      background: var(--passage-bg);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--accent-cyan);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .passage-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .passage-quote {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #f1f5f9;
+      font-style: italic;
+    }
+
+    /* Question & Option Cards */
+    .question-headline {
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.55;
+      margin-bottom: 24px;
+      letter-spacing: -0.3px;
+      color: var(--text-white);
+    }
+
+    .options-stack {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .option-card-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 16px 20px;
+      background: var(--option-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-card-btn:hover:not(:disabled) {
+      background: var(--option-hover);
+      border-color: #ffffff;
+    }
+
+    .option-card-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.95;
+    }
+
+    .opt-content-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .opt-key-prefix {
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      color: #ffffff;
+      background: #1c1c1c;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .option-card-btn.correct-choice {
+      background: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: #86efac;
+    }
+
+    .option-card-btn.correct-choice .opt-key-prefix {
+      background: #22c55e;
+      color: #000000;
+      border-color: #22c55e;
+    }
+
+    .option-card-btn.incorrect-choice {
+      background: var(--incorrect-bg) !important;
+      border-color: var(--incorrect-border) !important;
+      color: #fca5a5;
+    }
+
+    .option-card-btn.incorrect-choice .opt-key-prefix {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+    }
+
+    .opt-status-icon {
+      font-size: 1.3rem;
+    }
+
+    /* Explanation Notification Box */
+    .explanation-callout {
+      display: none;
+      padding: 18px 22px;
+      border: 1px solid transparent;
+      margin-bottom: 26px;
+      line-height: 1.6;
+      font-size: 0.96rem;
+    }
+
+    .explanation-callout.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      border-left: 5px solid var(--correct);
+    }
+
+    .explanation-callout.incorrect {
+      background: var(--incorrect-bg);
+      border-color: var(--incorrect-border);
+      border-left: 5px solid var(--incorrect);
+    }
+
+    .callout-header {
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Sharp CTA Buttons */
+    .controls-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-action-cta {
+      padding: 14px 34px;
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #ffffff;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-action-cta:hover:not(:disabled) {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .btn-action-cta:disabled {
+      background: #181818;
+      color: var(--text-muted);
+      border-color: #222222;
+      cursor: not-allowed;
+    }
+
+    /* Result Dashboard */
+    #result-dashboard {
+      display: none;
+    }
+
+    .score-hero-banner {
+      text-align: center;
+      padding: 36px 20px;
+      background: #0a0a0a;
+      border: 1px solid var(--card-border);
+      margin-bottom: 36px;
+    }
+
+    .score-big-metric {
+      font-size: 4rem;
+      font-weight: 900;
+      letter-spacing: -2px;
+      color: #ffffff;
+      margin: 10px 0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .score-big-metric span {
+      color: var(--accent-cyan);
+    }
+
+    .review-record-card {
+      padding: 22px 24px;
+      background: #0d0d0d;
+      border: 1px solid var(--card-border);
+      margin-bottom: 18px;
+    }
+
+    .review-passage-quote {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      font-style: italic;
+      border-left: 3px solid var(--accent-cyan);
+      padding-left: 12px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .record-q-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .record-row {
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    .text-green { color: var(--correct); font-weight: 700; }
+    .text-red { color: var(--incorrect); font-weight: 700; }
+
+    @media (max-width: 768px) {
+      .site-nav {
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px 20px;
+      }
+      .nav-links-menu {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .nav-item-link {
+        padding: 8px 12px;
+        font-size: 0.82rem;
+      }
+      .exam-sharp-card {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Strip -->
+  <div class="top-banner">
+    <span><i class="bi bi-cpu-fill"></i> CBSE CLASS 10 ARTIFICIAL INTELLIGENCE (CODE 417) EXAMINATION SUITE</span>
+    <span class="badge-pill">ACTIVE SYSTEM</span>
+  </div>
+
+  <!-- Navbar with Inter-Page Links -->
+  <nav class="site-nav">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-mark"><i class="bi bi-terminal-fill"></i></div>
+      <span>AI Exam Suite</span>
+    </a>
+
+    <!-- Header Navigation Links -->
+    <div class="nav-links-menu">
+      <a href="index.html" class="nav-item-link">
+        <i class="bi bi-1-circle"></i> Exam 1
+      </a>
+      <a href="Exam2.html" class="nav-item-link active">
+        <i class="bi bi-2-circle-fill"></i> Exam 2
+      </a>
+      <a href="Exam3.html" class="nav-item-link">
+        <i class="bi bi-3-circle"></i> Exam 3
+      </a>
+      <a href="Exam4.html" class="nav-item-link">
+        <i class="bi bi-4-circle"></i> Exam 4
+      </a>
+    </div>
+
+    <div class="nav-actions-right">
+      <div class="status-pill">
+        <span class="status-indicator-dot"></span> Online
+      </div>
+    </div>
+  </nav>
+
+  <!-- Content Workspace -->
+  <div class="page-main-wrap">
+    <div class="exam-sharp-card">
+      
+      <!-- Quiz Workspace -->
+      <div id="quiz-workspace">
+        <div class="exam-top-meta">
+          <div class="meta-row">
+            <div class="pill-tags-group">
+              <span class="tag-sharp"><i class="bi bi-book-half"></i> Reading & Understanding • Unit 1</span>
+              <span class="tag-sharp-shuffle"><i class="bi bi-shuffle"></i> Shuffled Sequence</span>
+            </div>
+            <span class="progress-count-text" id="progress-count">Q 01 / 20</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-bar"></div>
+          </div>
+        </div>
+
+        <main>
+          <!-- Passage Container -->
+          <div class="passage-block">
+            <div class="passage-label"><i class="bi bi-quote"></i> Read the Passage / Case Scenario:</div>
+            <div class="passage-quote" id="passage-text">Loading passage...</div>
+          </div>
+
+          <!-- Question -->
+          <div class="question-headline" id="question-text">Loading question...</div>
+          
+          <!-- Options Stack -->
+          <div class="options-stack" id="options-container"></div>
+          
+          <!-- Explanation -->
+          <div class="explanation-callout" id="explanation-box"></div>
+          
+          <!-- CTA Action -->
+          <div class="controls-footer">
+            <button class="btn-action-cta" id="next-btn" disabled>
+              <span>Next Question</span> <i class="bi bi-arrow-right" style="font-size: 1.1rem;"></i>
+            </button>
+          </div>
+        </main>
+      </div>
+
+      <!-- Result Dashboard -->
+      <div id="result-dashboard">
+        <div class="score-hero-banner">
+          <h2 style="font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">Assessment Completed</h2>
+          <div class="score-big-metric"><span id="final-score">0</span> / 20</div>
+          <p id="score-summary" style="color: var(--text-muted); font-size: 1.05rem;"></p>
+        </div>
+
+        <h3 style="margin-bottom: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px;">
+          <i class="bi bi-card-checklist" style="color: var(--accent-cyan);"></i> Comprehensive Review Record
+        </h3>
+        <div id="review-list"></div>
+
+        <div class="controls-footer" style="margin-top: 28px;">
+          <button class="btn-action-cta" onclick="startNewExam()">
+            <i class="bi bi-arrow-clockwise"></i> Retake Exam
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+// 20 Case/Reading-Passage Based MCQs on Communication Skills-II
+const masterQuizData = [
+  {
+    passage: "Ananya is presenting her machine learning project to a panel. While her voice is clear and confident, she completely avoids eye contact and stands with her arms tightly crossed across her chest throughout the entire session. The panel perceives her as defensive and detached despite her strong spoken vocabulary.",
+    q: "What primary communication breakdown occurred during Ananya's presentation?",
+    options: [
+      "Semantic mismatch between technical words",
+      "Contradiction between verbal and non-verbal cues",
+      "Physical obstruction in the auditorium channel",
+      "Lack of concise written documentation"
+    ],
+    correct: 1,
+    reason: "Non-verbal cues (body posture, arm crossing, eye contact) heavily influence perception. When spoken words conflict with defensive body language, listeners instinctively trust the non-verbal signals."
+  },
+  {
+    passage: "After Rohan submits his first draft of the AI project report, his teacher writes: 'The introduction provides a solid problem definition; however, Section 3 lacks tabular evaluation metrics for precision and recall. Adding a confusion matrix table will clarify your model accuracy.'",
+    q: "Which specific category of feedback is demonstrated by the teacher's remarks?",
+    options: [
+      "Non-specific feedback",
+      "Descriptive feedback",
+      "Subjective opinion",
+      "Negative criticism"
+    ],
+    correct: 1,
+    reason: "Descriptive feedback highlights specific strengths and provides concrete, actionable guidance on what and how to improve (e.g., adding a confusion matrix table)."
+  },
+  {
+    passage: "A software developer sends an email to a non-technical client: 'In order to optimize throughput and facilitate parallel execution, our backend pipelines will execute non-blocking asynchronous event loops.' The client feels confused and delays project approval.",
+    q: "What specific barrier to effective communication is illustrated in this situation?",
+    options: [
+      "Physical barrier",
+      "Linguistic / Semantic barrier (Jargon)",
+      "Organizational hierarchy barrier",
+      "Psychological prejudice"
+    ],
+    correct: 1,
+    reason: "Using specialized technical jargon with an audience unfamiliar with the terminology creates a semantic barrier, preventing mutual understanding."
+  },
+  {
+    passage: "Karan writes a project proposal stating: 'Our smart irrigation AI will save a massive amount of water very quickly.' His teammate edits it to read: 'Our smart irrigation AI reduces farm water consumption by 32% within 14 days of deployment.'",
+    q: "Which of the 7 Cs of communication did Karan's teammate successfully apply?",
+    options: [
+      "Concreteness",
+      "Courteousness",
+      "Complexity",
+      "Creativity"
+    ],
+    correct: 0,
+    reason: "Concreteness replaces vague words ('massive amount', 'very quickly') with exact data, verifiable percentages, and specific timelines."
+  },
+  {
+    passage: "During a crowded school science fair in a noisy auditorium, Priya attempts to explain her image recognition model to an evaluator. The background roar of loudspeakers and ongoing chatter prevents the evaluator from hearing crucial explanations.",
+    q: "Which type of communication barrier is hindering Priya's discussion?",
+    options: [
+      "Physical barrier",
+      "Cultural barrier",
+      "Attitudinal barrier",
+      "Semantic barrier"
+    ],
+    correct: 0,
+    reason: "Environmental noise, distance, and acoustic disturbances are physical barriers that obstruct the transmission channel."
+  },
+  {
+    passage: "A team lead notices a coding syntax error in a junior analyst's script. Instead of yelling 'You ruined the script!', the lead says: 'I noticed a small indexing shift in cell 4. Let's review it together to make sure the training runs smoothly.'",
+    q: "Which principle of the 7 Cs is prominently displayed by the team lead?",
+    options: [
+      "Conciseness without empathy",
+      "Courteous communication",
+      "Passive voice enforcement",
+      "Strict formal decoding"
+    ],
+    correct: 1,
+    reason: "Courteous communication shows respect, empathy, and constructive positivity, fostering psychological safety rather than blaming."
+  },
+  {
+    passage: "A school tech club sends an announcement email: 'The Annual AI Hackathon will take place this Saturday in the main computer lab. Please bring your laptops.' However, they forget to mention the starting time and whether lunch will be provided.",
+    q: "Which of the 7 Cs of effective communication was violated in this announcement?",
+    options: [
+      "Completeness",
+      "Correctness",
+      "Conciseness",
+      "Concreteness"
+    ],
+    correct: 0,
+    reason: "A message lacks Completeness when vital information (like reporting time) necessary for the recipient to act is missing."
+  },
+  {
+    passage: "A paragraph in an AI whitepaper reads: 'Neural networks are inspired by human brains. Autonomous cars use lidar sensors. Decision trees are easy to interpret. High temperatures degrade GPU servers.'",
+    q: "Why is this paragraph ineffective according to the 7 Cs of communication?",
+    options: [
+      "It lacks Coherence because sentences do not logically connect to a single central theme.",
+      "It contains multiple spelling and grammatical errors.",
+      "It is too lengthy and overly polite.",
+      "It violates courteous tone."
+    ],
+    correct: 0,
+    reason: "Coherence requires ideas to be logically structured and sequentially connected around a unified central theme."
+  },
+  {
+    passage: "During an emergency drill in an automated factory, the supervisor speaks into the intercom in a flat, monotone whisper: 'The server room is overheating. Please evacuate calmly.' Workers near the back do not react immediately because the voice lacked urgency.",
+    q: "Which vocal communication element failed to convey the urgency of the situation?",
+    options: [
+      "Paralanguage (tone, pitch, and vocal modulation)",
+      "Written vocabulary",
+      "Kinesics and eye contact",
+      "Proxemics"
+    ],
+    correct: 0,
+    reason: "Paralanguage involves voice modulation, tempo, pitch, and tone that carry emotional context and urgency beyond literal words."
+  },
+  {
+    passage: "On a high-voltage server rack containing dangerous AI compute clusters, engineers install a bright yellow triangular hazard sign with a black lightning bolt rather than posting a dense technical paragraph.",
+    q: "What is the primary advantage of using Visual Communication in this hazard scenario?",
+    options: [
+      "It delivers instant, universal comprehension across language barriers.",
+      "It allows detailed mathematical documentation.",
+      "It replaces the need for hardware safety testing.",
+      "It provides descriptive bilateral feedback."
+    ],
+    correct: 0,
+    reason: "Visual symbols deliver immediate comprehension regardless of the viewer's language, reading ability, or background."
+  },
+  {
+    passage: "An IT department updates its user security guidelines. Version A reads: 'The account password must be updated by the user every ninety days.' Version B reads: 'Update your account password every 90 days.'",
+    q: "Why is Version B considered more direct and actionable in procedural writing?",
+    options: [
+      "It uses an imperative sentence in active voice.",
+      "It uses passive voice to maintain strict formality.",
+      "It includes descriptive feedback.",
+      "It introduces semantic complexity."
+    ],
+    correct: 0,
+    reason: "Imperative sentences in active voice deliver concise, direct, and actionable instructions with no ambiguity."
+  },
+  {
+    passage: "Rahul had an upsetting argument at home before coming to school. During the AI group project meeting, he interprets even polite suggestions and constructive tips from his teammates as hostile personal attacks.",
+    q: "Which communication barrier is actively distorting Rahul's perception?",
+    options: [
+      "Psychological / Emotional barrier",
+      "Physical distance barrier",
+      "Semantic language barrier",
+      "Technological channel lag"
+    ],
+    correct: 0,
+    reason: "Psychological barriers (stress, anger, emotional distress) act as mental filters that misinterpret incoming messages."
+  },
+  {
+    passage: "At an international robotics summit, an engineer gives a 'thumbs up' gesture to a diverse audience comprising delegates from multiple countries where this gesture carries a deeply vulgar or offensive meaning.",
+    q: "This misunderstanding highlights which specific barrier to communication?",
+    options: [
+      "Cultural barrier in non-verbal gestures",
+      "Physical transmission breakdown",
+      "Grammatical voice inconsistency",
+      "Descriptive feedback loop"
+    ],
+    correct: 0,
+    reason: "Non-verbal gestures have culturally specific meanings; an innocent gesture in one culture can be offensive in another."
+  },
+  {
+    passage: "A programmer writes in a commit log: 'Due to the fact that there was an unexpected occurrence in the data loading script, we proceeded to execute a restart of the server.' The team lead asks for a Concise rewrite.",
+    q: "Which revised version best fulfills the principle of Conciseness?",
+    options: [
+      "'We restarted the server due to a data script error.'",
+      "'Because something unexpected happened with our script, we chose to reboot everything.'",
+      "'The server was restarted because things went completely wrong.'",
+      "'Server restart action was initiated following error events.'"
+    ],
+    correct: 0,
+    reason: "Conciseness strips away wordy filler phrases ('Due to the fact that', 'proceeded to execute') while preserving all key facts."
+  },
+  {
+    passage: "During an interview, the interviewer stands less than 15 cm away from the candidate while speaking, making the candidate step backward and feel uncomfortable due to an invasion of personal space.",
+    q: "Which aspect of non-verbal communication regarding physical space was violated?",
+    options: [
+      "Proxemics",
+      "Paralanguage",
+      "Chronemics",
+      "Morphology"
+    ],
+    correct: 0,
+    reason: "Proxemics is the study of interpersonal space, territorial boundaries, and physical distance during communication."
+  },
+  {
+    passage: "A teacher corrects a student's project writeup: 'Your ideas are strong, but you wrote: *The algorithms analyzes data fastly.* Remember that algorithms is plural and fast is already an adverb.'",
+    q: "Which of the 7 Cs of communication is directly addressed by fixing grammar and syntax errors?",
+    options: [
+      "Correctness",
+      "Concreteness",
+      "Creativity",
+      "Consideration"
+    ],
+    correct: 0,
+    reason: "Correctness ensures that communication is grammatically accurate, properly punctuated, and factually sound."
+  },
+  {
+    passage: "After winning the state-level AI Hackathon, Dev shouts out: 'Hurrah! We achieved 98% accuracy on the test dataset!' to celebrate with his teammates.",
+    q: "In the sentence above, what grammatical part of speech is 'Hurrah'?",
+    options: [
+      "Interjection",
+      "Conjunction",
+      "Preposition",
+      "Adverb"
+    ],
+    correct: 0,
+    reason: "An interjection is an expressive word or phrase used to express sudden strong emotion, excitement, or joy."
+  },
+  {
+    passage: "A doctor places a comforting hand on an anxious patient's shoulder while explaining a complex medical AI diagnostic result, helping to calm the patient down.",
+    q: "The study of communication conveyed through physical touch is termed:",
+    options: [
+      "Haptics",
+      "Kinesics",
+      "Proxemics",
+      "Chronemics"
+    ],
+    correct: 0,
+    reason: "Haptics investigates how tactile sensations and physical touch communicate emotional reassurance and support."
+  },
+  {
+    passage: "In a collaborative AI lab, Team Alpha writes complex neural network code without any variable names, comments, or documentation. Team Beta tries to execute the code but cannot understand how to feed the input tensors.",
+    q: "Which crucial stage of the communication cycle was neglected by Team Alpha?",
+    options: [
+      "Proper Encoding of technical ideas into understandable symbols/comments",
+      "Physical Wi-Fi hardware transmission",
+      "Emotional empathy resonance",
+      "Interpersonal haptics"
+    ],
+    correct: 0,
+    reason: "Encoding is the process of structuring thoughts and instructions into clear, decodable symbols or documented code."
+  },
+  {
+    passage: "An automated customer chatbot responds to an urgent payment failure ticket with: 'Your feedback is noted. Have a nice day.' The customer is left dissatisfied and unable to proceed.",
+    q: "Why does this automated response fail to provide effective communication?",
+    options: [
+      "It is generic, non-specific, and provides no actionable resolution.",
+      "It violates standard sentence syntax rules.",
+      "It uses excessive passive voice.",
+      "It creates an acoustic physical barrier."
+    ],
+    correct: 0,
+    reason: "Non-specific feedback fails to provide meaningful information or actionable next steps, frustrating the recipient."
+  }
+];
+
+// Fisher-Yates (Knuth) Shuffle Algorithm
+function shuffleQuestions(array) {
+  const shuffled = JSON.parse(JSON.stringify(array));
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+let quizData = [];
+let currentIndex = 0;
+let score = 0;
+let userAnswers = [];
+
+const progressCount = document.getElementById("progress-count");
+const progressBar = document.getElementById("progress-bar");
+const passageText = document.getElementById("passage-text");
+const questionText = document.getElementById("question-text");
+const optionsContainer = document.getElementById("options-container");
+const explanationBox = document.getElementById("explanation-box");
+const nextBtn = document.getElementById("next-btn");
+
+const quizWorkspace = document.getElementById("quiz-workspace");
+const resultDashboard = document.getElementById("result-dashboard");
+const finalScore = document.getElementById("final-score");
+const scoreSummary = document.getElementById("score-summary");
+const reviewList = document.getElementById("review-list");
+
+function startNewExam() {
+  quizData = shuffleQuestions(masterQuizData);
+  currentIndex = 0;
+  score = 0;
+  userAnswers = [];
+  
+  resultDashboard.style.display = "none";
+  quizWorkspace.style.display = "block";
+  nextBtn.innerHTML = `<span>Next Question</span> <i class="bi bi-arrow-right" style="font-size: 1.1rem;"></i>`;
+  
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const currentQ = quizData[currentIndex];
+  
+  const numStr = (currentIndex + 1).toString().padStart(2, '0');
+  progressCount.innerText = `Q ${numStr} / ${quizData.length}`;
+  progressBar.style.width = `${((currentIndex) / quizData.length) * 100}%`;
+  
+  passageText.innerText = `"${currentQ.passage}"`;
+  questionText.innerText = `${currentIndex + 1}. ${currentQ.q}`;
+  
+  optionsContainer.innerHTML = "";
+  explanationBox.style.display = "none";
+  explanationBox.className = "explanation-callout";
+  nextBtn.disabled = true;
+
+  const prefixes = ["A", "B", "C", "D"];
+  currentQ.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-card-btn";
+    btn.innerHTML = `
+      <div class="opt-content-left">
+        <span class="opt-key-prefix">${prefixes[idx]}</span>
+        <span>${opt}</span>
+      </div>
+      <span class="opt-status-icon" id="opt-icon-${idx}"></span>
+    `;
+    btn.onclick = () => selectOption(idx);
+    optionsContainer.appendChild(btn);
+  });
+}
+
+function selectOption(selectedIdx) {
+  const currentQ = quizData[currentIndex];
+  const buttons = optionsContainer.querySelectorAll(".option-card-btn");
+  
+  // Disable all options
+  buttons.forEach(btn => btn.disabled = true);
+  
+  const isCorrect = (selectedIdx === currentQ.correct);
+  userAnswers.push({
+    passage: currentQ.passage,
+    question: currentQ.q,
+    options: currentQ.options,
+    selected: selectedIdx,
+    correct: currentQ.correct,
+    reason: currentQ.reason,
+    isCorrect: isCorrect
+  });
+
+  if (isCorrect) {
+    score++;
+    buttons[selectedIdx].classList.add("correct-choice");
+    document.getElementById(`opt-icon-${selectedIdx}`).innerHTML = `<i class="bi bi-check-lg text-green"></i>`;
+    
+    explanationBox.classList.add("correct");
+    explanationBox.innerHTML = `
+      <div class="callout-header text-green">
+        <i class="bi bi-check-lg"></i> Correct Answer
+      </div>
+      <div><strong>Why:</strong> ${currentQ.reason}</div>
+    `;
+  } else {
+    buttons[selectedIdx].classList.add("incorrect-choice");
+    document.getElementById(`opt-icon-${selectedIdx}`).innerHTML = `<i class="bi bi-x-lg text-red"></i>`;
+    
+    buttons[currentQ.correct].classList.add("correct-choice");
+    document.getElementById(`opt-icon-${currentQ.correct}`).innerHTML = `<i class="bi bi-check-lg text-green"></i>`;
+    
+    explanationBox.classList.add("incorrect");
+    explanationBox.innerHTML = `
+      <div class="callout-header text-red">
+        <i class="bi bi-x-lg"></i> Incorrect Choice
+      </div>
+      <div><strong>Correct Answer:</strong> <em>${currentQ.options[currentQ.correct]}</em></div>
+      <div style="margin-top: 4px;"><strong>Meaning & Reason:</strong> ${currentQ.reason}</div>
+    `;
+  }
+
+  explanationBox.style.display = "block";
+  nextBtn.disabled = false;
+  if (currentIndex === quizData.length - 1) {
+    nextBtn.innerHTML = `<span>View Results</span> <i class="bi bi-trophy-fill"></i>`;
+  }
+}
+
+nextBtn.onclick = () => {
+  if (currentIndex < quizData.length - 1) {
+    currentIndex++;
+    loadQuestion();
+  } else {
+    showResults();
+  }
+};
+
+function showResults() {
+  quizWorkspace.style.display = "none";
+  resultDashboard.style.display = "block";
+
+  const percentage = Math.round((score / quizData.length) * 100);
+  finalScore.innerText = `${score}`;
+  
+  let summaryText = "";
+  if (percentage >= 90) summaryText = `Outstanding reading comprehension! Full mastery achieved (${percentage}%).`;
+  else if (percentage >= 70) summaryText = `Good performance (${percentage}%). Review the questions below to achieve 100% understanding.`;
+  else summaryText = `Needs improvement (${percentage}%). Please read the detailed passage explanations below.`;
+  scoreSummary.innerText = summaryText;
+
+  reviewList.innerHTML = "";
+  const prefixes = ["A", "B", "C", "D"];
+
+  userAnswers.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "review-record-card";
+    
+    const userChoiceText = prefixes[item.selected] + ". " + item.options[item.selected];
+    const correctChoiceText = prefixes[item.correct] + ". " + item.options[item.correct];
+
+    div.innerHTML = `
+      <div class="review-passage-quote"><i class="bi bi-quote"></i> "${item.passage}"</div>
+      <div class="record-q-head">
+        <span>${index + 1}. ${item.question}</span>
+        <span class="${item.isCorrect ? 'text-green' : 'text-red'}">
+          ${item.isCorrect ? '<i class="bi bi-check-lg"></i> Correct' : '<i class="bi bi-x-lg"></i> Incorrect'}
+        </span>
+      </div>
+      <div class="record-row">
+        <strong>Your Answer:</strong> <span class="${item.isCorrect ? 'text-green' : 'text-red'}">${userChoiceText}</span>
+      </div>
+      ${!item.isCorrect ? `<div class="record-row"><strong>Correct Answer:</strong> <span class="text-green">${correctChoiceText}</span></div>` : ''}
+      <div class="record-row" style="color: var(--text-muted); margin-top: 8px;">
+        <strong>Meaning & Explanation:</strong> ${item.reason}
+      </div>
+    `;
+    reviewList.appendChild(div);
+  });
+}
+
+// Initialize Exam 2
+startNewExam();
+</script>
+</body>
+</html>
