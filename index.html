@@ -1,976 +1,1151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exam 1 - CBSE Class 10 AI Assessment | Communication Skills-II</title>
-  
-  <!-- Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Exam 1 - CBSE Class 10 AI Assessment | Communication Skills-II
+    </title>
 
-  <style>
-    :root {
-      --bg-black: #000000;
-      --bg-surface: #0a0a0a;
-      --bg-card: #0d0d0d;
-      --card-border: rgba(255, 255, 255, 0.14);
-      --card-border-hover: #38bdf8;
-      --text-white: #ffffff;
-      --text-main: #ededed;
-      --text-muted: #888888;
-      --accent-cyan: #38bdf8;
-      --accent-purple: #a855f7;
-      --correct: #22c55e;
-      --correct-bg: rgba(34, 197, 94, 0.12);
-      --correct-border: #22c55e;
-      --incorrect: #ef4444;
-      --incorrect-bg: rgba(239, 68, 68, 0.12);
-      --incorrect-border: #ef4444;
-      --option-bg: #0f0f0f;
-      --option-hover: #181818;
-    }
+    <!-- Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
 
-    /* ZERO BORDER RADIUS ENFORCED GLOBALLY */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      border-radius: 0 !important;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
 
-    body {
-      background-color: var(--bg-black);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background-image: 
-        radial-gradient(circle at 10% 10%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 90% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
-        linear-gradient(to bottom, #000000 0%, #050505 100%);
-      background-attachment: fixed;
-    }
+    <style>
+      :root {
+        --bg-black: #000000;
+        --bg-surface: #0a0a0a;
+        --bg-card: #0d0d0d;
+        --card-border: rgba(255, 255, 255, 0.14);
+        --card-border-hover: #38bdf8;
+        --text-white: #ffffff;
+        --text-main: #ededed;
+        --text-muted: #888888;
+        --accent-cyan: #38bdf8;
+        --accent-purple: #a855f7;
+        --correct: #22c55e;
+        --correct-bg: rgba(34, 197, 94, 0.12);
+        --correct-border: #22c55e;
+        --incorrect: #ef4444;
+        --incorrect-bg: rgba(239, 68, 68, 0.12);
+        --incorrect-border: #ef4444;
+        --option-bg: #0f0f0f;
+        --option-hover: #181818;
+      }
 
-    /* Top Live Announcement Banner (Render Exact Style) */
-    .top-banner {
-      background: linear-gradient(90deg, #10b981 0%, #06b6d4 50%, #6366f1 100%);
-      color: #000000;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 8px 16px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      letter-spacing: 0.2px;
-    }
+      /* ZERO BORDER RADIUS ENFORCED GLOBALLY */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        border-radius: 0 !important;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
 
-    .top-banner .badge-pill {
-      background: #000000;
-      color: #ffffff;
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    /* Main Navigation Bar */
-    .site-nav {
-      background: rgba(0, 0, 0, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--card-border);
-      padding: 14px 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-white);
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: -0.5px;
-    }
-
-    .brand-mark {
-      background: #ffffff;
-      color: #000000;
-      width: 28px;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      font-weight: 900;
-    }
-
-    /* Header Nav Tabs (Zero Radius) */
-    .nav-links-menu {
-      display: flex;
-      align-items: center;
-      background: #0f0f0f;
-      padding: 3px;
-      border: 1px solid var(--card-border);
-      gap: 2px;
-    }
-
-    .nav-item-link {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 8px 20px;
-      transition: all 0.15s ease-in-out;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .nav-item-link:hover {
-      color: var(--text-white);
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .nav-item-link.active {
-      background: #ffffff;
-      color: #000000;
-      font-weight: 700;
-    }
-
-    .nav-actions-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .status-pill {
-      background: transparent;
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      color: #4ade80;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 6px 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .status-indicator-dot {
-      width: 7px;
-      height: 7px;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-    }
-
-    /* Main Container Workspace */
-    .page-main-wrap {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 40px 20px;
-    }
-
-    .exam-sharp-card {
-      width: 100%;
-      max-width: 880px;
-      background: var(--bg-card);
-      border: 1px solid var(--card-border);
-      padding: 40px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
-      position: relative;
-    }
-
-    .exam-top-meta {
-      margin-bottom: 28px;
-      border-bottom: 1px solid var(--card-border);
-      padding-bottom: 20px;
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .pill-tags-group {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .tag-sharp {
-      background: #141414;
-      color: var(--accent-cyan);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .tag-sharp-shuffle {
-      background: #141414;
-      color: var(--accent-purple);
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      padding: 4px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .progress-count-text {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      font-weight: 700;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 4px;
-      background: #1a1a1a;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #38bdf8;
-      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* Question & Option Cards */
-    .question-headline {
-      font-size: 1.35rem;
-      font-weight: 700;
-      line-height: 1.55;
-      margin-bottom: 28px;
-      letter-spacing: -0.3px;
-      color: var(--text-white);
-    }
-
-    .options-stack {
-      display: grid;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .option-card-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 16px 20px;
-      background: var(--option-bg);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      font-size: 1rem;
-      font-weight: 500;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .option-card-btn:hover:not(:disabled) {
-      background: var(--option-hover);
-      border-color: #ffffff;
-    }
-
-    .option-card-btn:disabled {
-      cursor: not-allowed;
-      opacity: 0.95;
-    }
-
-    .opt-content-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .opt-key-prefix {
-      font-weight: 800;
-      font-family: 'JetBrains Mono', monospace;
-      color: #ffffff;
-      background: #1c1c1c;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.88rem;
-      flex-shrink: 0;
-    }
-
-    .option-card-btn.correct-choice {
-      background: var(--correct-bg) !important;
-      border-color: var(--correct-border) !important;
-      color: #86efac;
-    }
-
-    .option-card-btn.correct-choice .opt-key-prefix {
-      background: #22c55e;
-      color: #000000;
-      border-color: #22c55e;
-    }
-
-    .option-card-btn.incorrect-choice {
-      background: var(--incorrect-bg) !important;
-      border-color: var(--incorrect-border) !important;
-      color: #fca5a5;
-    }
-
-    .option-card-btn.incorrect-choice .opt-key-prefix {
-      background: #ef4444;
-      color: #ffffff;
-      border-color: #ef4444;
-    }
-
-    .opt-status-icon {
-      font-size: 1.3rem;
-    }
-
-    /* Explanation Notification Box */
-    .explanation-callout {
-      display: none;
-      padding: 18px 22px;
-      border: 1px solid transparent;
-      margin-bottom: 28px;
-      line-height: 1.6;
-      font-size: 0.96rem;
-    }
-
-    .explanation-callout.correct {
-      background: var(--correct-bg);
-      border-color: var(--correct-border);
-      border-left: 5px solid var(--correct);
-    }
-
-    .explanation-callout.incorrect {
-      background: var(--incorrect-bg);
-      border-color: var(--incorrect-border);
-      border-left: 5px solid var(--incorrect);
-    }
-
-    .callout-header {
-      font-weight: 800;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.05rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    /* Sharp CTA Buttons (Render Style) */
-    .controls-footer {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .btn-action-cta {
-      padding: 14px 34px;
-      background: #ffffff;
-      color: #000000;
-      border: 1px solid #ffffff;
-      font-size: 0.98rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.15s ease;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .btn-action-cta:hover:not(:disabled) {
-      background: #000000;
-      color: #ffffff;
-    }
-
-    .btn-action-cta:disabled {
-      background: #181818;
-      color: var(--text-muted);
-      border-color: #222222;
-      cursor: not-allowed;
-    }
-
-    /* Result Dashboard */
-    #result-dashboard {
-      display: none;
-    }
-
-    .score-hero-banner {
-      text-align: center;
-      padding: 36px 20px;
-      background: #0a0a0a;
-      border: 1px solid var(--card-border);
-      margin-bottom: 36px;
-    }
-
-    .score-big-metric {
-      font-size: 4rem;
-      font-weight: 900;
-      letter-spacing: -2px;
-      color: #ffffff;
-      margin: 10px 0;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .score-big-metric span {
-      color: var(--accent-cyan);
-    }
-
-    .review-record-card {
-      padding: 22px 24px;
-      background: #0d0d0d;
-      border: 1px solid var(--card-border);
-      margin-bottom: 18px;
-    }
-
-    .record-q-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 12px;
-    }
-
-    .record-row {
-      font-size: 0.96rem;
-      margin-bottom: 6px;
-    }
-
-    .text-green { color: var(--correct); font-weight: 700; }
-    .text-red { color: var(--incorrect); font-weight: 700; }
-
-    @media (max-width: 768px) {
-      .site-nav {
+      body {
+        background-color: var(--bg-black);
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
         flex-direction: column;
-        gap: 14px;
-        padding: 16px 20px;
+        background-image:
+          radial-gradient(
+            circle at 10% 10%,
+            rgba(168, 85, 247, 0.08) 0%,
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 90% 20%,
+            rgba(56, 189, 248, 0.08) 0%,
+            transparent 40%
+          ),
+          linear-gradient(to bottom, #000000 0%, #050505 100%);
+        background-attachment: fixed;
       }
-      .nav-links-menu {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .nav-item-link {
-        padding: 8px 12px;
+
+      /* Top Live Announcement Banner (Render Exact Style) */
+      .top-banner {
+        background: linear-gradient(
+          90deg,
+          #10b981 0%,
+          #06b6d4 50%,
+          #6366f1 100%
+        );
+        color: #000000;
         font-size: 0.82rem;
+        font-weight: 700;
+        padding: 8px 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        letter-spacing: 0.2px;
       }
+
+      .top-banner .badge-pill {
+        background: #000000;
+        color: #ffffff;
+        font-size: 0.72rem;
+        padding: 2px 8px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      /* Main Navigation Bar */
+      .site-nav {
+        background: rgba(0, 0, 0, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--card-border);
+        padding: 14px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .brand-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--text-white);
+        font-weight: 800;
+        font-size: 1.25rem;
+        letter-spacing: -0.5px;
+      }
+
+      .brand-mark {
+        background: #ffffff;
+        color: #000000;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        font-weight: 900;
+      }
+
+      /* Header Nav Tabs (Zero Radius) */
+      .nav-links-menu {
+        display: flex;
+        align-items: center;
+        background: #0f0f0f;
+        padding: 3px;
+        border: 1px solid var(--card-border);
+        gap: 2px;
+      }
+
+      .nav-item-link {
+        text-decoration: none;
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        font-weight: 600;
+        padding: 8px 20px;
+        transition: all 0.15s ease-in-out;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .nav-item-link:hover {
+        color: var(--text-white);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .nav-item-link.active {
+        background: #ffffff;
+        color: #000000;
+        font-weight: 700;
+      }
+
+      .nav-actions-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .status-pill {
+        background: transparent;
+        border: 1px solid rgba(34, 197, 94, 0.4);
+        color: #4ade80;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 6px 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .status-indicator-dot {
+        width: 7px;
+        height: 7px;
+        background: #22c55e;
+        box-shadow: 0 0 8px #22c55e;
+      }
+
+      /* Main Container Workspace */
+      .page-main-wrap {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+      }
+
       .exam-sharp-card {
-        padding: 24px 18px;
+        width: 100%;
+        max-width: 880px;
+        background: var(--bg-card);
+        border: 1px solid var(--card-border);
+        padding: 40px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+        position: relative;
       }
-    }
-  </style>
-</head>
-<body>
 
-  <!-- Top Banner -->
-  <div class="top-banner">
-    <span><i class="bi bi-cpu-fill"></i> CBSE CLASS 10 ARTIFICIAL INTELLIGENCE (CODE 417) EXAMINATION SUITE</span>
-    <span class="badge-pill">ACTIVE SYSTEM</span>
-  </div>
+      .exam-top-meta {
+        margin-bottom: 28px;
+        border-bottom: 1px solid var(--card-border);
+        padding-bottom: 20px;
+      }
 
-  <!-- Navbar with Inter-Page Links -->
-  <nav class="site-nav">
-    <a href="index.html" class="brand-logo">
-      <div class="brand-mark"><i class="bi bi-terminal-fill"></i></div>
-      <span>AI Exam Suite</span>
-    </a>
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
 
-    <!-- Header Navigation Links -->
-    <div class="nav-links-menu">
-      <a href="index.html" class="nav-item-link active">
-        <i class="bi bi-1-circle-fill"></i> Exam 1
-      </a>
-      <a href="Exam2.html" class="nav-item-link">
-        <i class="bi bi-2-circle"></i> Exam 2
-      </a>
-      <a href="Exam3.html" class="nav-item-link">
-        <i class="bi bi-3-circle"></i> Exam 3
-      </a>
-      <a href="Exam4.html" class="nav-item-link">
-        <i class="bi bi-4-circle"></i> Exam 4
-      </a>
+      .pill-tags-group {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .tag-sharp {
+        background: #141414;
+        color: var(--accent-cyan);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        padding: 4px 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .tag-sharp-shuffle {
+        background: #141414;
+        color: var(--accent-purple);
+        border: 1px solid rgba(168, 85, 247, 0.3);
+        padding: 4px 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .progress-count-text {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        font-weight: 700;
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 4px;
+        background: #1a1a1a;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: #38bdf8;
+        transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Question & Option Cards */
+      .question-headline {
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1.55;
+        margin-bottom: 28px;
+        letter-spacing: -0.3px;
+        color: var(--text-white);
+      }
+
+      .options-stack {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+
+      .option-card-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 16px 20px;
+        background: var(--option-bg);
+        border: 1px solid var(--card-border);
+        color: var(--text-main);
+        font-size: 1rem;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .option-card-btn:hover:not(:disabled) {
+        background: var(--option-hover);
+        border-color: #ffffff;
+      }
+
+      .option-card-btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.95;
+      }
+
+      .opt-content-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .opt-key-prefix {
+        font-weight: 800;
+        font-family: "JetBrains Mono", monospace;
+        color: #ffffff;
+        background: #1c1c1c;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.88rem;
+        flex-shrink: 0;
+      }
+
+      .option-card-btn.correct-choice {
+        background: var(--correct-bg) !important;
+        border-color: var(--correct-border) !important;
+        color: #86efac;
+      }
+
+      .option-card-btn.correct-choice .opt-key-prefix {
+        background: #22c55e;
+        color: #000000;
+        border-color: #22c55e;
+      }
+
+      .option-card-btn.incorrect-choice {
+        background: var(--incorrect-bg) !important;
+        border-color: var(--incorrect-border) !important;
+        color: #fca5a5;
+      }
+
+      .option-card-btn.incorrect-choice .opt-key-prefix {
+        background: #ef4444;
+        color: #ffffff;
+        border-color: #ef4444;
+      }
+
+      .opt-status-icon {
+        font-size: 1.3rem;
+      }
+
+      /* Explanation Notification Box */
+      .explanation-callout {
+        display: none;
+        padding: 18px 22px;
+        border: 1px solid transparent;
+        margin-bottom: 28px;
+        line-height: 1.6;
+        font-size: 0.96rem;
+      }
+
+      .explanation-callout.correct {
+        background: var(--correct-bg);
+        border-color: var(--correct-border);
+        border-left: 5px solid var(--correct);
+      }
+
+      .explanation-callout.incorrect {
+        background: var(--incorrect-bg);
+        border-color: var(--incorrect-border);
+        border-left: 5px solid var(--incorrect);
+      }
+
+      .callout-header {
+        font-weight: 800;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1.05rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Sharp CTA Buttons (Render Style) */
+      .controls-footer {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .btn-action-cta {
+        padding: 14px 34px;
+        background: #ffffff;
+        color: #000000;
+        border: 1px solid #ffffff;
+        font-size: 0.98rem;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.15s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .btn-action-cta:hover:not(:disabled) {
+        background: #000000;
+        color: #ffffff;
+      }
+
+      .btn-action-cta:disabled {
+        background: #181818;
+        color: var(--text-muted);
+        border-color: #222222;
+        cursor: not-allowed;
+      }
+
+      /* Result Dashboard */
+      #result-dashboard {
+        display: none;
+      }
+
+      .score-hero-banner {
+        text-align: center;
+        padding: 36px 20px;
+        background: #0a0a0a;
+        border: 1px solid var(--card-border);
+        margin-bottom: 36px;
+      }
+
+      .score-big-metric {
+        font-size: 4rem;
+        font-weight: 900;
+        letter-spacing: -2px;
+        color: #ffffff;
+        margin: 10px 0;
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .score-big-metric span {
+        color: var(--accent-cyan);
+      }
+
+      .review-record-card {
+        padding: 22px 24px;
+        background: #0d0d0d;
+        border: 1px solid var(--card-border);
+        margin-bottom: 18px;
+      }
+
+      .record-q-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        margin-bottom: 12px;
+      }
+
+      .record-row {
+        font-size: 0.96rem;
+        margin-bottom: 6px;
+      }
+
+      .text-green {
+        color: var(--correct);
+        font-weight: 700;
+      }
+      .text-red {
+        color: var(--incorrect);
+        font-weight: 700;
+      }
+
+      @media (max-width: 768px) {
+        .site-nav {
+          flex-direction: column;
+          gap: 14px;
+          padding: 16px 20px;
+        }
+        .nav-links-menu {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .nav-item-link {
+          padding: 8px 12px;
+          font-size: 0.82rem;
+        }
+        .exam-sharp-card {
+          padding: 24px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+      <span
+        ><i class="bi bi-cpu-fill"></i> CBSE CLASS 10 ARTIFICIAL INTELLIGENCE
+        (CODE 417) EXAMINATION SUITE</span
+      >
+      <span class="badge-pill">ACTIVE SYSTEM</span>
     </div>
 
-    <div class="nav-actions-right">
-      <div class="status-pill">
-        <span class="status-indicator-dot"></span> Online
+    <!-- Navbar with Inter-Page Links -->
+    <nav class="site-nav">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i class="bi bi-terminal-fill"></i></div>
+        <span>AI Exam Suite</span>
+      </a>
+
+      <!-- Header Navigation Links -->
+      <div class="nav-links-menu">
+        <a href="index.html" class="nav-item-link active">
+          <i class="bi bi-1-circle-fill"></i> Exam 1
+        </a>
+
+        <a href="Exam2.html" class="nav-item-link">
+          <i class="bi bi-2-circle"></i> Exam 2
+        </a>
+
+        <a href="Exam3.html" class="nav-item-link">
+          <i class="bi bi-3-circle"></i> Exam 3
+        </a>
+
+        <a href="Exam4.html" class="nav-item-link">
+          <i class="bi bi-4-circle"></i> Exam 4
+        </a>
+
+        <a href="Homework.html" class="nav-item-link">
+          <i class="bi bi-pencil-square"></i> Homework
+        </a>
       </div>
-    </div>
-  </nav>
 
-  <!-- Content Workspace -->
-  <div class="page-main-wrap">
-    <div class="exam-sharp-card">
-      
-      <!-- Quiz Workspace -->
-      <div id="quiz-workspace">
-        <div class="exam-top-meta">
-          <div class="meta-row">
-            <div class="pill-tags-group">
-              <span class="tag-sharp"><i class="bi bi-journal-text"></i> Unit 1: Communication Skills-II</span>
-              <span class="tag-sharp-shuffle"><i class="bi bi-shuffle"></i> Shuffled Sequence</span>
+      <div class="nav-actions-right">
+        <div class="status-pill">
+          <span class="status-indicator-dot"></span> Online
+        </div>
+      </div>
+    </nav>
+
+    <!-- Content Workspace -->
+    <div class="page-main-wrap">
+      <div class="exam-sharp-card">
+        <!-- Quiz Workspace -->
+        <div id="quiz-workspace">
+          <div class="exam-top-meta">
+            <div class="meta-row">
+              <div class="pill-tags-group">
+                <span class="tag-sharp"
+                  ><i class="bi bi-journal-text"></i> Unit 1: Communication
+                  Skills-II</span
+                >
+                <span class="tag-sharp-shuffle"
+                  ><i class="bi bi-shuffle"></i> Shuffled Sequence</span
+                >
+              </div>
+              <span class="progress-count-text" id="progress-count"
+                >Q 01 / 30</span
+              >
             </div>
-            <span class="progress-count-text" id="progress-count">Q 01 / 30</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-bar"></div>
+            </div>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progress-bar"></div>
-          </div>
+
+          <main>
+            <div class="question-headline" id="question-text">
+              Loading question...
+            </div>
+            <div class="options-stack" id="options-container"></div>
+            <div class="explanation-callout" id="explanation-box"></div>
+            <div class="controls-footer">
+              <button class="btn-action-cta" id="next-btn" disabled>
+                <span>Next Question</span>
+                <i class="bi bi-arrow-right" style="font-size: 1.1rem"></i>
+              </button>
+            </div>
+          </main>
         </div>
 
-        <main>
-          <div class="question-headline" id="question-text">Loading question...</div>
-          <div class="options-stack" id="options-container"></div>
-          <div class="explanation-callout" id="explanation-box"></div>
-          <div class="controls-footer">
-            <button class="btn-action-cta" id="next-btn" disabled>
-              <span>Next Question</span> <i class="bi bi-arrow-right" style="font-size: 1.1rem;"></i>
+        <!-- Result Dashboard -->
+        <div id="result-dashboard">
+          <div class="score-hero-banner">
+            <h2
+              style="
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+              "
+            >
+              Assessment Completed
+            </h2>
+            <div class="score-big-metric">
+              <span id="final-score">0</span> / 30
+            </div>
+            <p
+              id="score-summary"
+              style="color: var(--text-muted); font-size: 1.05rem"
+            ></p>
+          </div>
+
+          <h3
+            style="
+              margin-bottom: 22px;
+              font-weight: 800;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            "
+          >
+            <i
+              class="bi bi-card-checklist"
+              style="color: var(--accent-cyan)"
+            ></i>
+            Comprehensive Review Record
+          </h3>
+          <div id="review-list"></div>
+
+          <div class="controls-footer" style="margin-top: 28px">
+            <button class="btn-action-cta" onclick="startNewExam()">
+              <i class="bi bi-arrow-clockwise"></i> Retake Exam
             </button>
           </div>
-        </main>
-      </div>
-
-      <!-- Result Dashboard -->
-      <div id="result-dashboard">
-        <div class="score-hero-banner">
-          <h2 style="font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">Assessment Completed</h2>
-          <div class="score-big-metric"><span id="final-score">0</span> / 30</div>
-          <p id="score-summary" style="color: var(--text-muted); font-size: 1.05rem;"></p>
-        </div>
-
-        <h3 style="margin-bottom: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px;">
-          <i class="bi bi-card-checklist" style="color: var(--accent-cyan);"></i> Comprehensive Review Record
-        </h3>
-        <div id="review-list"></div>
-
-        <div class="controls-footer" style="margin-top: 28px;">
-          <button class="btn-action-cta" onclick="startNewExam()">
-            <i class="bi bi-arrow-clockwise"></i> Retake Exam
-          </button>
         </div>
       </div>
-
     </div>
-  </div>
 
-<script>
-// Master Question Set: 30 Standard CBSE Class 10 AI Unit-1 Questions
-const masterQuizData = [
-  {
-    q: "Which element of the communication cycle completes the loop and confirms whether the message was understood as intended?",
-    options: ["Encoding", "Channel", "Feedback", "Decoding"],
-    correct: 2,
-    reason: "Feedback completes the communication cycle. Without feedback, communication remains one-way and unverified."
-  },
-  {
-    q: "Which type of feedback offers specific, constructive advice on how to improve rather than simple praise or blame?",
-    options: ["Non-specific feedback", "Descriptive feedback", "Implicit feedback", "Casual feedback"],
-    correct: 1,
-    reason: "Descriptive feedback provides clear, concrete pointers on specific areas of performance and guidance on how to improve."
-  },
-  {
-    q: "\"Good effort on the project!\" is an example of which kind of feedback?",
-    options: ["Specific feedback", "Descriptive feedback", "Non-specific feedback", "Corrective feedback"],
-    correct: 2,
-    reason: "Non-specific feedback offers broad appreciation without identifying what specifically was done well or what needs enhancement."
-  },
-  {
-    q: "The process of translating thoughts, ideas, or information into words, symbols, or gestures by the sender is termed:",
-    options: ["Decoding", "Encoding", "Transmitting", "Filtering"],
-    correct: 1,
-    reason: "Encoding is performed by the sender to put internal ideas into a transmittable code or language."
-  },
-  {
-    q: "Which method of communication relies exclusively on the use of spoken words?",
-    options: ["Written communication", "Oral communication", "Non-verbal communication", "Visual communication"],
-    correct: 1,
-    reason: "Oral communication is verbal exchange carried out through spoken words (e.g., face-to-face discussions, calls, speeches)."
-  },
-  {
-    q: "Facial expressions, gestures, posture, and eye contact belong to which communication category?",
-    options: ["Verbal communication", "Non-verbal communication", "Written communication", "Formal documentation"],
-    correct: 1,
-    reason: "Non-verbal communication conveys information, mood, and attitude without the use of spoken or written language."
-  },
-  {
-    q: "Vocal elements such as tone, pitch, pace, and volume that accompany spoken words are known as:",
-    options: ["Haptics", "Proxemics", "Paralanguage", "Kinesics"],
-    correct: 2,
-    reason: "Paralanguage comprises vocal qualities (tone, inflection, pitch) that modify meaning and convey nuance."
-  },
-  {
-    q: "A \"No Parking\" road sign featuring a red circle with a slash is an example of:",
-    options: ["Non-verbal gesture", "Visual communication", "Oral communication", "Haptic signal"],
-    correct: 1,
-    reason: "Visual communication conveys information through images, signs, colors, and graphical symbols."
-  },
-  {
-    q: "Which of the 7 Cs of communication requires delivering the message using the minimum necessary words without losing clarity?",
-    options: ["Clear", "Concise", "Concrete", "Courteous"],
-    correct: 1,
-    reason: "Conciseness means being brief and straight to the point, avoiding unnecessary fluff and wordiness."
-  },
-  {
-    q: "When a message is backed by specific facts, numbers, and verifiable details rather than vague generalizations, it is:",
-    options: ["Concrete", "Coherent", "Courteous", "Complete"],
-    correct: 0,
-    reason: "Concrete communication provides definite, credible facts and data that eliminate ambiguity."
-  },
-  {
-    q: "If all sentences in a communication connect logically and flow smoothly around a central theme, the message is:",
-    options: ["Concise", "Coherent", "Courteous", "Correct"],
-    correct: 1,
-    reason: "Coherence ensures that ideas are arranged in a logical sequence that makes sense as an integrated whole."
-  },
-  {
-    q: "Showing respect, politeness, and empathy toward the receiver's perspective illustrates which of the 7 Cs?",
-    options: ["Complete", "Clarity", "Courteous", "Concrete"],
-    correct: 2,
-    reason: "Courteous communication respects the receiver's feelings, cultural context, and viewpoint."
-  },
-  {
-    q: "Loud machine noise or poor telephone reception during a call is classified as a:",
-    options: ["Semantic barrier", "Physical barrier", "Psychological barrier", "Cultural barrier"],
-    correct: 1,
-    reason: "Physical barriers are environmental obstacles or hardware issues that physically prevent the signal from transmitting."
-  },
-  {
-    q: "Using complex technical jargon with an audience unfamiliar with the terms results in a:",
-    options: ["Physical barrier", "Linguistic / Semantic barrier", "Environmental barrier", "Attitudinal barrier"],
-    correct: 1,
-    reason: "Semantic barriers arise from misunderstandings in language, specialized terms, or symbols."
-  },
-  {
-    q: "Anger, prejudice, extreme stress, or lack of trust distorting how a message is received is classified as a:",
-    options: ["Physical barrier", "Psychological / Emotional barrier", "Cultural barrier", "Technological barrier"],
-    correct: 1,
-    reason: "Psychological barriers stem from mental and emotional states that bias or hinder objective comprehension."
-  },
-  {
-    q: "Which of the following is a major advantage of written communication over oral communication?",
-    options: ["Provides instantaneous visual feedback", "Serves as a permanent, verifiable legal record", "Is always delivered faster", "Eliminates need for grammatical accuracy"],
-    correct: 1,
-    reason: "Written communication creates permanent documentation that can be referenced, stored, and audited."
-  },
-  {
-    q: "In the sentence \"She runs very quickly to catch the bus\", what part of speech is 'quickly'?",
-    options: ["Noun", "Verb", "Adverb", "Adjective"],
-    correct: 2,
-    reason: "'Quickly' modifies the action verb 'runs', indicating how the action is performed; hence it is an adverb."
-  },
-  {
-    q: "Identify the sentence type: \"Please submit your assignments before 5:00 PM.\"",
-    options: ["Declarative sentence", "Interrogative sentence", "Imperative sentence", "Exclamatory sentence"],
-    correct: 2,
-    reason: "Imperative sentences give commands, directions, instructions, or express polite requests."
-  },
-  {
-    q: "Which of the following sentences is in the Active Voice?",
-    options: [
-      "The dataset was cleaned by the data engineer.",
-      "The data engineer cleaned the dataset.",
-      "The machine learning model has been trained by the team.",
-      "The project files were saved automatically."
-    ],
-    correct: 1,
-    reason: "In 'The data engineer cleaned the dataset', the subject (data engineer) directly performs the action."
-  },
-  {
-    q: "In the MINTS rule for capitalization in English, what does the letter 'M' stand for?",
-    options: ["Main verbs", "Months", "Modals", "Middle nouns"],
-    correct: 1,
-    reason: "MINTS rule: M = Months, I = the pronoun 'I', N = Names of people/places, T = Titles, S = Starting letter of sentences."
-  },
-  {
-    q: "A group of words containing both a subject and a predicate that expresses a complete thought is called a:",
-    options: ["Phrase", "Sentence", "Clause fragment", "Modifier"],
-    correct: 1,
-    reason: "A complete sentence possesses both a subject and predicate and stands independently expressing a full thought."
-  },
-  {
-    q: "Communication conveyed through touch, such as a handshake or a supportive pat on the back, is known as:",
-    options: ["Proxemics", "Haptics", "Chronemics", "Kinesics"],
-    correct: 1,
-    reason: "Haptics is the study of non-verbal communication through physical touch and tactile interaction."
-  },
-  {
-    q: "Proxemics in non-verbal communication is the study of:",
-    options: ["Vocal pitch and tone", "Facial expressions", "Personal space and physical distance", "Body posture"],
-    correct: 2,
-    reason: "Proxemics deals with how individuals utilize physical space, territory, and interpersonal distance."
-  },
-  {
-    q: "Which of the following is NOT one of the 7 Cs of effective communication?",
-    options: ["Clarity", "Complexity", "Completeness", "Correctness"],
-    correct: 1,
-    reason: "Complexity obstructs communication; effective messages must be Clear, Concise, and Simple."
-  },
-  {
-    q: "Why is maintaining positive body language and eye contact crucial in an interview?",
-    options: [
-      "It completely replaces the need to speak.",
-      "It projects confidence, attentiveness, and sincerity.",
-      "It eliminates the need for feedback.",
-      "It reduces the duration of the interview."
-    ],
-    correct: 1,
-    reason: "Positive body language builds trust and aligns non-verbal cues with spoken answers, demonstrating confidence."
-  },
-  {
-    q: "Which type of sentence ends with an exclamation mark (!) and conveys sudden or intense emotion?",
-    options: ["Declarative", "Interrogative", "Imperative", "Exclamatory"],
-    correct: 3,
-    reason: "Exclamatory sentences express strong emotion, wonder, enthusiasm, or urgency."
-  },
-  {
-    q: "Which part of speech connects words, phrases, or clauses (e.g., 'and', 'but', 'because')?",
-    options: ["Preposition", "Conjunction", "Interjection", "Adverb"],
-    correct: 1,
-    reason: "Conjunctions act as connectors between words, phrases, or independent clauses in a sentence."
-  },
-  {
-    q: "Which of the following represents the most effective, constructive feedback?",
-    options: [
-      "\"You did that poorly.\"",
-      "\"Nice presentation!\"",
-      "\"Your content is solid, but adding bullet points on slide 4 will improve readability.\"",
-      "\"Try much harder next time.\""
-    ],
-    correct: 2,
-    reason: "It provides specific, actionable guidance by noting what is working and detailing how to fix slide 4."
-  },
-  {
-    q: "When a receiver interprets and makes sense of the symbols received in a message, this is called:",
-    options: ["Encoding", "Decoding", "Transmitting", "Channeling"],
-    correct: 1,
-    reason: "Decoding is the cognitive interpretation process by which the receiver extracts meaning from encoded symbols."
-  },
-  {
-    q: "Which statement best defines 'Completeness' in the 7 Cs of communication?",
-    options: [
-      "Using as many complex technical terms as possible.",
-      "Supplying all essential facts and context so the receiver can take informed action.",
-      "Speaking continuously without pausing.",
-      "Creating documents that are at least five pages long."
-    ],
-    correct: 1,
-    reason: "A complete message provides all vital information and answers potential questions, enabling proper decisions."
-  }
-];
+    <script>
+      // Master Question Set: 30 Standard CBSE Class 10 AI Unit-1 Questions
+      const masterQuizData = [
+        {
+          q: "Which element of the communication cycle completes the loop and confirms whether the message was understood as intended?",
+          options: ["Encoding", "Channel", "Feedback", "Decoding"],
+          correct: 2,
+          reason:
+            "Feedback completes the communication cycle. Without feedback, communication remains one-way and unverified.",
+        },
+        {
+          q: "Which type of feedback offers specific, constructive advice on how to improve rather than simple praise or blame?",
+          options: [
+            "Non-specific feedback",
+            "Descriptive feedback",
+            "Implicit feedback",
+            "Casual feedback",
+          ],
+          correct: 1,
+          reason:
+            "Descriptive feedback provides clear, concrete pointers on specific areas of performance and guidance on how to improve.",
+        },
+        {
+          q: '"Good effort on the project!" is an example of which kind of feedback?',
+          options: [
+            "Specific feedback",
+            "Descriptive feedback",
+            "Non-specific feedback",
+            "Corrective feedback",
+          ],
+          correct: 2,
+          reason:
+            "Non-specific feedback offers broad appreciation without identifying what specifically was done well or what needs enhancement.",
+        },
+        {
+          q: "The process of translating thoughts, ideas, or information into words, symbols, or gestures by the sender is termed:",
+          options: ["Decoding", "Encoding", "Transmitting", "Filtering"],
+          correct: 1,
+          reason:
+            "Encoding is performed by the sender to put internal ideas into a transmittable code or language.",
+        },
+        {
+          q: "Which method of communication relies exclusively on the use of spoken words?",
+          options: [
+            "Written communication",
+            "Oral communication",
+            "Non-verbal communication",
+            "Visual communication",
+          ],
+          correct: 1,
+          reason:
+            "Oral communication is verbal exchange carried out through spoken words (e.g., face-to-face discussions, calls, speeches).",
+        },
+        {
+          q: "Facial expressions, gestures, posture, and eye contact belong to which communication category?",
+          options: [
+            "Verbal communication",
+            "Non-verbal communication",
+            "Written communication",
+            "Formal documentation",
+          ],
+          correct: 1,
+          reason:
+            "Non-verbal communication conveys information, mood, and attitude without the use of spoken or written language.",
+        },
+        {
+          q: "Vocal elements such as tone, pitch, pace, and volume that accompany spoken words are known as:",
+          options: ["Haptics", "Proxemics", "Paralanguage", "Kinesics"],
+          correct: 2,
+          reason:
+            "Paralanguage comprises vocal qualities (tone, inflection, pitch) that modify meaning and convey nuance.",
+        },
+        {
+          q: 'A "No Parking" road sign featuring a red circle with a slash is an example of:',
+          options: [
+            "Non-verbal gesture",
+            "Visual communication",
+            "Oral communication",
+            "Haptic signal",
+          ],
+          correct: 1,
+          reason:
+            "Visual communication conveys information through images, signs, colors, and graphical symbols.",
+        },
+        {
+          q: "Which of the 7 Cs of communication requires delivering the message using the minimum necessary words without losing clarity?",
+          options: ["Clear", "Concise", "Concrete", "Courteous"],
+          correct: 1,
+          reason:
+            "Conciseness means being brief and straight to the point, avoiding unnecessary fluff and wordiness.",
+        },
+        {
+          q: "When a message is backed by specific facts, numbers, and verifiable details rather than vague generalizations, it is:",
+          options: ["Concrete", "Coherent", "Courteous", "Complete"],
+          correct: 0,
+          reason:
+            "Concrete communication provides definite, credible facts and data that eliminate ambiguity.",
+        },
+        {
+          q: "If all sentences in a communication connect logically and flow smoothly around a central theme, the message is:",
+          options: ["Concise", "Coherent", "Courteous", "Correct"],
+          correct: 1,
+          reason:
+            "Coherence ensures that ideas are arranged in a logical sequence that makes sense as an integrated whole.",
+        },
+        {
+          q: "Showing respect, politeness, and empathy toward the receiver's perspective illustrates which of the 7 Cs?",
+          options: ["Complete", "Clarity", "Courteous", "Concrete"],
+          correct: 2,
+          reason:
+            "Courteous communication respects the receiver's feelings, cultural context, and viewpoint.",
+        },
+        {
+          q: "Loud machine noise or poor telephone reception during a call is classified as a:",
+          options: [
+            "Semantic barrier",
+            "Physical barrier",
+            "Psychological barrier",
+            "Cultural barrier",
+          ],
+          correct: 1,
+          reason:
+            "Physical barriers are environmental obstacles or hardware issues that physically prevent the signal from transmitting.",
+        },
+        {
+          q: "Using complex technical jargon with an audience unfamiliar with the terms results in a:",
+          options: [
+            "Physical barrier",
+            "Linguistic / Semantic barrier",
+            "Environmental barrier",
+            "Attitudinal barrier",
+          ],
+          correct: 1,
+          reason:
+            "Semantic barriers arise from misunderstandings in language, specialized terms, or symbols.",
+        },
+        {
+          q: "Anger, prejudice, extreme stress, or lack of trust distorting how a message is received is classified as a:",
+          options: [
+            "Physical barrier",
+            "Psychological / Emotional barrier",
+            "Cultural barrier",
+            "Technological barrier",
+          ],
+          correct: 1,
+          reason:
+            "Psychological barriers stem from mental and emotional states that bias or hinder objective comprehension.",
+        },
+        {
+          q: "Which of the following is a major advantage of written communication over oral communication?",
+          options: [
+            "Provides instantaneous visual feedback",
+            "Serves as a permanent, verifiable legal record",
+            "Is always delivered faster",
+            "Eliminates need for grammatical accuracy",
+          ],
+          correct: 1,
+          reason:
+            "Written communication creates permanent documentation that can be referenced, stored, and audited.",
+        },
+        {
+          q: "In the sentence \"She runs very quickly to catch the bus\", what part of speech is 'quickly'?",
+          options: ["Noun", "Verb", "Adverb", "Adjective"],
+          correct: 2,
+          reason:
+            "'Quickly' modifies the action verb 'runs', indicating how the action is performed; hence it is an adverb.",
+        },
+        {
+          q: 'Identify the sentence type: "Please submit your assignments before 5:00 PM."',
+          options: [
+            "Declarative sentence",
+            "Interrogative sentence",
+            "Imperative sentence",
+            "Exclamatory sentence",
+          ],
+          correct: 2,
+          reason:
+            "Imperative sentences give commands, directions, instructions, or express polite requests.",
+        },
+        {
+          q: "Which of the following sentences is in the Active Voice?",
+          options: [
+            "The dataset was cleaned by the data engineer.",
+            "The data engineer cleaned the dataset.",
+            "The machine learning model has been trained by the team.",
+            "The project files were saved automatically.",
+          ],
+          correct: 1,
+          reason:
+            "In 'The data engineer cleaned the dataset', the subject (data engineer) directly performs the action.",
+        },
+        {
+          q: "In the MINTS rule for capitalization in English, what does the letter 'M' stand for?",
+          options: ["Main verbs", "Months", "Modals", "Middle nouns"],
+          correct: 1,
+          reason:
+            "MINTS rule: M = Months, I = the pronoun 'I', N = Names of people/places, T = Titles, S = Starting letter of sentences.",
+        },
+        {
+          q: "A group of words containing both a subject and a predicate that expresses a complete thought is called a:",
+          options: ["Phrase", "Sentence", "Clause fragment", "Modifier"],
+          correct: 1,
+          reason:
+            "A complete sentence possesses both a subject and predicate and stands independently expressing a full thought.",
+        },
+        {
+          q: "Communication conveyed through touch, such as a handshake or a supportive pat on the back, is known as:",
+          options: ["Proxemics", "Haptics", "Chronemics", "Kinesics"],
+          correct: 1,
+          reason:
+            "Haptics is the study of non-verbal communication through physical touch and tactile interaction.",
+        },
+        {
+          q: "Proxemics in non-verbal communication is the study of:",
+          options: [
+            "Vocal pitch and tone",
+            "Facial expressions",
+            "Personal space and physical distance",
+            "Body posture",
+          ],
+          correct: 2,
+          reason:
+            "Proxemics deals with how individuals utilize physical space, territory, and interpersonal distance.",
+        },
+        {
+          q: "Which of the following is NOT one of the 7 Cs of effective communication?",
+          options: ["Clarity", "Complexity", "Completeness", "Correctness"],
+          correct: 1,
+          reason:
+            "Complexity obstructs communication; effective messages must be Clear, Concise, and Simple.",
+        },
+        {
+          q: "Why is maintaining positive body language and eye contact crucial in an interview?",
+          options: [
+            "It completely replaces the need to speak.",
+            "It projects confidence, attentiveness, and sincerity.",
+            "It eliminates the need for feedback.",
+            "It reduces the duration of the interview.",
+          ],
+          correct: 1,
+          reason:
+            "Positive body language builds trust and aligns non-verbal cues with spoken answers, demonstrating confidence.",
+        },
+        {
+          q: "Which type of sentence ends with an exclamation mark (!) and conveys sudden or intense emotion?",
+          options: [
+            "Declarative",
+            "Interrogative",
+            "Imperative",
+            "Exclamatory",
+          ],
+          correct: 3,
+          reason:
+            "Exclamatory sentences express strong emotion, wonder, enthusiasm, or urgency.",
+        },
+        {
+          q: "Which part of speech connects words, phrases, or clauses (e.g., 'and', 'but', 'because')?",
+          options: ["Preposition", "Conjunction", "Interjection", "Adverb"],
+          correct: 1,
+          reason:
+            "Conjunctions act as connectors between words, phrases, or independent clauses in a sentence.",
+        },
+        {
+          q: "Which of the following represents the most effective, constructive feedback?",
+          options: [
+            '"You did that poorly."',
+            '"Nice presentation!"',
+            '"Your content is solid, but adding bullet points on slide 4 will improve readability."',
+            '"Try much harder next time."',
+          ],
+          correct: 2,
+          reason:
+            "It provides specific, actionable guidance by noting what is working and detailing how to fix slide 4.",
+        },
+        {
+          q: "When a receiver interprets and makes sense of the symbols received in a message, this is called:",
+          options: ["Encoding", "Decoding", "Transmitting", "Channeling"],
+          correct: 1,
+          reason:
+            "Decoding is the cognitive interpretation process by which the receiver extracts meaning from encoded symbols.",
+        },
+        {
+          q: "Which statement best defines 'Completeness' in the 7 Cs of communication?",
+          options: [
+            "Using as many complex technical terms as possible.",
+            "Supplying all essential facts and context so the receiver can take informed action.",
+            "Speaking continuously without pausing.",
+            "Creating documents that are at least five pages long.",
+          ],
+          correct: 1,
+          reason:
+            "A complete message provides all vital information and answers potential questions, enabling proper decisions.",
+        },
+      ];
 
-// Fisher-Yates Shuffle Algorithm for unique question ordering
-function shuffleQuestions(array) {
-  const shuffled = JSON.parse(JSON.stringify(array));
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
-}
+      // Fisher-Yates Shuffle Algorithm for unique question ordering
+      function shuffleQuestions(array) {
+        const shuffled = JSON.parse(JSON.stringify(array));
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled;
+      }
 
-let quizData = [];
-let currentIndex = 0;
-let score = 0;
-let userAnswers = [];
+      let quizData = [];
+      let currentIndex = 0;
+      let score = 0;
+      let userAnswers = [];
 
-const progressCount = document.getElementById("progress-count");
-const progressBar = document.getElementById("progress-bar");
-const questionText = document.getElementById("question-text");
-const optionsContainer = document.getElementById("options-container");
-const explanationBox = document.getElementById("explanation-box");
-const nextBtn = document.getElementById("next-btn");
+      const progressCount = document.getElementById("progress-count");
+      const progressBar = document.getElementById("progress-bar");
+      const questionText = document.getElementById("question-text");
+      const optionsContainer = document.getElementById("options-container");
+      const explanationBox = document.getElementById("explanation-box");
+      const nextBtn = document.getElementById("next-btn");
 
-const quizWorkspace = document.getElementById("quiz-workspace");
-const resultDashboard = document.getElementById("result-dashboard");
-const finalScore = document.getElementById("final-score");
-const scoreSummary = document.getElementById("score-summary");
-const reviewList = document.getElementById("review-list");
+      const quizWorkspace = document.getElementById("quiz-workspace");
+      const resultDashboard = document.getElementById("result-dashboard");
+      const finalScore = document.getElementById("final-score");
+      const scoreSummary = document.getElementById("score-summary");
+      const reviewList = document.getElementById("review-list");
 
-function startNewExam() {
-  quizData = shuffleQuestions(masterQuizData);
-  currentIndex = 0;
-  score = 0;
-  userAnswers = [];
-  
-  resultDashboard.style.display = "none";
-  quizWorkspace.style.display = "block";
-  nextBtn.innerHTML = `<span>Next Question</span> <i class="bi bi-arrow-right" style="font-size: 1.1rem;"></i>`;
-  
-  loadQuestion();
-}
+      function startNewExam() {
+        quizData = shuffleQuestions(masterQuizData);
+        currentIndex = 0;
+        score = 0;
+        userAnswers = [];
 
-function loadQuestion() {
-  const currentQ = quizData[currentIndex];
-  
-  const numStr = (currentIndex + 1).toString().padStart(2, '0');
-  progressCount.innerText = `Q ${numStr} / ${quizData.length}`;
-  progressBar.style.width = `${((currentIndex) / quizData.length) * 100}%`;
-  questionText.innerText = `${currentIndex + 1}. ${currentQ.q}`;
-  
-  optionsContainer.innerHTML = "";
-  explanationBox.style.display = "none";
-  explanationBox.className = "explanation-callout";
-  nextBtn.disabled = true;
+        resultDashboard.style.display = "none";
+        quizWorkspace.style.display = "block";
+        nextBtn.innerHTML = `<span>Next Question</span> <i class="bi bi-arrow-right" style="font-size: 1.1rem;"></i>`;
 
-  const prefixes = ["A", "B", "C", "D"];
-  currentQ.options.forEach((opt, idx) => {
-    const btn = document.createElement("button");
-    btn.className = "option-card-btn";
-    btn.innerHTML = `
+        loadQuestion();
+      }
+
+      function loadQuestion() {
+        const currentQ = quizData[currentIndex];
+
+        const numStr = (currentIndex + 1).toString().padStart(2, "0");
+        progressCount.innerText = `Q ${numStr} / ${quizData.length}`;
+        progressBar.style.width = `${(currentIndex / quizData.length) * 100}%`;
+        questionText.innerText = `${currentIndex + 1}. ${currentQ.q}`;
+
+        optionsContainer.innerHTML = "";
+        explanationBox.style.display = "none";
+        explanationBox.className = "explanation-callout";
+        nextBtn.disabled = true;
+
+        const prefixes = ["A", "B", "C", "D"];
+        currentQ.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "option-card-btn";
+          btn.innerHTML = `
       <div class="opt-content-left">
         <span class="opt-key-prefix">${prefixes[idx]}</span>
         <span>${opt}</span>
       </div>
       <span class="opt-status-icon" id="opt-icon-${idx}"></span>
     `;
-    btn.onclick = () => selectOption(idx);
-    optionsContainer.appendChild(btn);
-  });
-}
+          btn.onclick = () => selectOption(idx);
+          optionsContainer.appendChild(btn);
+        });
+      }
 
-function selectOption(selectedIdx) {
-  const currentQ = quizData[currentIndex];
-  const buttons = optionsContainer.querySelectorAll(".option-card-btn");
-  
-  // Disable options once clicked
-  buttons.forEach(btn => btn.disabled = true);
-  
-  const isCorrect = (selectedIdx === currentQ.correct);
-  userAnswers.push({
-    question: currentQ.q,
-    options: currentQ.options,
-    selected: selectedIdx,
-    correct: currentQ.correct,
-    reason: currentQ.reason,
-    isCorrect: isCorrect
-  });
+      function selectOption(selectedIdx) {
+        const currentQ = quizData[currentIndex];
+        const buttons = optionsContainer.querySelectorAll(".option-card-btn");
 
-  if (isCorrect) {
-    score++;
-    buttons[selectedIdx].classList.add("correct-choice");
-    document.getElementById(`opt-icon-${selectedIdx}`).innerHTML = `<i class="bi bi-check-lg text-green"></i>`;
-    
-    explanationBox.classList.add("correct");
-    explanationBox.innerHTML = `
+        // Disable options once clicked
+        buttons.forEach((btn) => (btn.disabled = true));
+
+        const isCorrect = selectedIdx === currentQ.correct;
+        userAnswers.push({
+          question: currentQ.q,
+          options: currentQ.options,
+          selected: selectedIdx,
+          correct: currentQ.correct,
+          reason: currentQ.reason,
+          isCorrect: isCorrect,
+        });
+
+        if (isCorrect) {
+          score++;
+          buttons[selectedIdx].classList.add("correct-choice");
+          document.getElementById(`opt-icon-${selectedIdx}`).innerHTML =
+            `<i class="bi bi-check-lg text-green"></i>`;
+
+          explanationBox.classList.add("correct");
+          explanationBox.innerHTML = `
       <div class="callout-header text-green">
         <i class="bi bi-check-lg"></i> Correct Answer
       </div>
       <div>${currentQ.reason}</div>
     `;
-  } else {
-    buttons[selectedIdx].classList.add("incorrect-choice");
-    document.getElementById(`opt-icon-${selectedIdx}`).innerHTML = `<i class="bi bi-x-lg text-red"></i>`;
-    
-    buttons[currentQ.correct].classList.add("correct-choice");
-    document.getElementById(`opt-icon-${currentQ.correct}`).innerHTML = `<i class="bi bi-check-lg text-green"></i>`;
-    
-    explanationBox.classList.add("incorrect");
-    explanationBox.innerHTML = `
+        } else {
+          buttons[selectedIdx].classList.add("incorrect-choice");
+          document.getElementById(`opt-icon-${selectedIdx}`).innerHTML =
+            `<i class="bi bi-x-lg text-red"></i>`;
+
+          buttons[currentQ.correct].classList.add("correct-choice");
+          document.getElementById(`opt-icon-${currentQ.correct}`).innerHTML =
+            `<i class="bi bi-check-lg text-green"></i>`;
+
+          explanationBox.classList.add("incorrect");
+          explanationBox.innerHTML = `
       <div class="callout-header text-red">
         <i class="bi bi-x-lg"></i> Incorrect Choice
       </div>
       <div><strong>Correct Answer:</strong> <em>${currentQ.options[currentQ.correct]}</em></div>
       <div style="margin-top: 4px;"><strong>Textbook Rationale:</strong> ${currentQ.reason}</div>
     `;
-  }
+        }
 
-  explanationBox.style.display = "block";
-  nextBtn.disabled = false;
-  if (currentIndex === quizData.length - 1) {
-    nextBtn.innerHTML = `<span>View Results</span> <i class="bi bi-trophy-fill"></i>`;
-  }
-}
+        explanationBox.style.display = "block";
+        nextBtn.disabled = false;
+        if (currentIndex === quizData.length - 1) {
+          nextBtn.innerHTML = `<span>View Results</span> <i class="bi bi-trophy-fill"></i>`;
+        }
+      }
 
-nextBtn.onclick = () => {
-  if (currentIndex < quizData.length - 1) {
-    currentIndex++;
-    loadQuestion();
-  } else {
-    showResults();
-  }
-};
+      nextBtn.onclick = () => {
+        if (currentIndex < quizData.length - 1) {
+          currentIndex++;
+          loadQuestion();
+        } else {
+          showResults();
+        }
+      };
 
-function showResults() {
-  quizWorkspace.style.display = "none";
-  resultDashboard.style.display = "block";
+      function showResults() {
+        quizWorkspace.style.display = "none";
+        resultDashboard.style.display = "block";
 
-  const percentage = Math.round((score / quizData.length) * 100);
-  finalScore.innerText = `${score}`;
-  
-  let summaryText = "";
-  if (percentage >= 90) summaryText = `Outstanding performance! Full mastery achieved (${percentage}%).`;
-  else if (percentage >= 70) summaryText = `Good performance (${percentage}%). Review the incorrect questions below to reach 100%.`;
-  else summaryText = `Needs revision (${percentage}%). Please review the 7 Cs, feedback types, and barriers to communication.`;
-  scoreSummary.innerText = summaryText;
+        const percentage = Math.round((score / quizData.length) * 100);
+        finalScore.innerText = `${score}`;
 
-  reviewList.innerHTML = "";
-  const prefixes = ["A", "B", "C", "D"];
+        let summaryText = "";
+        if (percentage >= 90)
+          summaryText = `Outstanding performance! Full mastery achieved (${percentage}%).`;
+        else if (percentage >= 70)
+          summaryText = `Good performance (${percentage}%). Review the incorrect questions below to reach 100%.`;
+        else
+          summaryText = `Needs revision (${percentage}%). Please review the 7 Cs, feedback types, and barriers to communication.`;
+        scoreSummary.innerText = summaryText;
 
-  userAnswers.forEach((item, index) => {
-    const div = document.createElement("div");
-    div.className = "review-record-card";
-    
-    const userChoiceText = prefixes[item.selected] + ". " + item.options[item.selected];
-    const correctChoiceText = prefixes[item.correct] + ". " + item.options[item.correct];
+        reviewList.innerHTML = "";
+        const prefixes = ["A", "B", "C", "D"];
 
-    div.innerHTML = `
+        userAnswers.forEach((item, index) => {
+          const div = document.createElement("div");
+          div.className = "review-record-card";
+
+          const userChoiceText =
+            prefixes[item.selected] + ". " + item.options[item.selected];
+          const correctChoiceText =
+            prefixes[item.correct] + ". " + item.options[item.correct];
+
+          div.innerHTML = `
       <div class="record-q-head">
         <span>${index + 1}. ${item.question}</span>
-        <span class="${item.isCorrect ? 'text-green' : 'text-red'}">
+        <span class="${item.isCorrect ? "text-green" : "text-red"}">
           ${item.isCorrect ? '<i class="bi bi-check-lg"></i> Correct' : '<i class="bi bi-x-lg"></i> Incorrect'}
         </span>
       </div>
       <div class="record-row">
-        <strong>Your Answer:</strong> <span class="${item.isCorrect ? 'text-green' : 'text-red'}">${userChoiceText}</span>
+        <strong>Your Answer:</strong> <span class="${item.isCorrect ? "text-green" : "text-red"}">${userChoiceText}</span>
       </div>
-      ${!item.isCorrect ? `<div class="record-row"><strong>Correct Answer:</strong> <span class="text-green">${correctChoiceText}</span></div>` : ''}
+      ${!item.isCorrect ? `<div class="record-row"><strong>Correct Answer:</strong> <span class="text-green">${correctChoiceText}</span></div>` : ""}
       <div class="record-row" style="color: var(--text-muted); margin-top: 6px;">
         <strong>Textbook Rationale:</strong> ${item.reason}
       </div>
     `;
-    reviewList.appendChild(div);
-  });
-}
+          reviewList.appendChild(div);
+        });
+      }
 
-// Initialize Exam 1
-startNewExam();
-</script>
-</body>
+      // Initialize Exam 1
+      startNewExam();
+    </script>
+  </body>
 </html>

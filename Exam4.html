@@ -1,1075 +1,1205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exam 4 - CBSE Class 10 AI Case-Based Assessment | Self-Management Skills-II</title>
-  
-  <!-- Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  
-  <!-- Bootstrap Icons CDN -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Exam 4 - CBSE Class 10 AI Case-Based Assessment | Self-Management
+      Skills-II
+    </title>
 
-  <style>
-    :root {
-      --bg-black: #000000;
-      --bg-surface: #0a0a0a;
-      --bg-card: #0d0d0d;
-      --card-border: rgba(255, 255, 255, 0.14);
-      --card-border-hover: #38bdf8;
-      --passage-bg: #121212;
-      --text-white: #ffffff;
-      --text-main: #ededed;
-      --text-muted: #888888;
-      --accent-cyan: #38bdf8;
-      --accent-purple: #a855f7;
-      --correct: #22c55e;
-      --correct-bg: rgba(34, 197, 94, 0.12);
-      --correct-border: #22c55e;
-      --incorrect: #ef4444;
-      --incorrect-bg: rgba(239, 68, 68, 0.12);
-      --incorrect-border: #ef4444;
-      --option-bg: #0f0f0f;
-      --option-hover: #181818;
-    }
+    <!-- Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
 
-    /* ZERO BORDER RADIUS ENFORCED GLOBALLY */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      border-radius: 0 !important;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
+    <!-- Bootstrap Icons CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
 
-    body {
-      background-color: var(--bg-black);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background-image: 
-        radial-gradient(circle at 10% 10%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 90% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
-        linear-gradient(to bottom, #000000 0%, #050505 100%);
-      background-attachment: fixed;
-    }
+    <style>
+      :root {
+        --bg-black: #000000;
+        --bg-surface: #0a0a0a;
+        --bg-card: #0d0d0d;
+        --card-border: rgba(255, 255, 255, 0.14);
+        --card-border-hover: #38bdf8;
+        --passage-bg: #121212;
+        --text-white: #ffffff;
+        --text-main: #ededed;
+        --text-muted: #888888;
+        --accent-cyan: #38bdf8;
+        --accent-purple: #a855f7;
+        --correct: #22c55e;
+        --correct-bg: rgba(34, 197, 94, 0.12);
+        --correct-border: #22c55e;
+        --incorrect: #ef4444;
+        --incorrect-bg: rgba(239, 68, 68, 0.12);
+        --incorrect-border: #ef4444;
+        --option-bg: #0f0f0f;
+        --option-hover: #181818;
+      }
 
-    /* Top Announcement Banner */
-    .top-banner {
-      background: linear-gradient(90deg, #10b981 0%, #06b6d4 50%, #6366f1 100%);
-      color: #000000;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 8px 16px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      letter-spacing: 0.2px;
-    }
+      /* ZERO BORDER RADIUS ENFORCED GLOBALLY */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        border-radius: 0 !important;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
 
-    .top-banner .badge-pill {
-      background: #000000;
-      color: #ffffff;
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    /* Navigation Bar */
-    .site-nav {
-      background: rgba(0, 0, 0, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--card-border);
-      padding: 14px 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-white);
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: -0.5px;
-    }
-
-    .brand-mark {
-      background: #ffffff;
-      color: #000000;
-      width: 28px;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      font-weight: 900;
-    }
-
-    /* Header Nav Tabs */
-    .nav-links-menu {
-      display: flex;
-      align-items: center;
-      background: #0f0f0f;
-      padding: 3px;
-      border: 1px solid var(--card-border);
-      gap: 2px;
-    }
-
-    .nav-item-link {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 8px 20px;
-      transition: all 0.15s ease-in-out;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .nav-item-link:hover {
-      color: var(--text-white);
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .nav-item-link.active {
-      background: #ffffff;
-      color: #000000;
-      font-weight: 700;
-    }
-
-    .nav-actions-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .status-pill {
-      background: transparent;
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      color: #4ade80;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 6px 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .status-indicator-dot {
-      width: 7px;
-      height: 7px;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-    }
-
-    /* Main Container Workspace */
-    .page-main-wrap {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 40px 20px;
-    }
-
-    .exam-sharp-card {
-      width: 100%;
-      max-width: 900px;
-      background: var(--bg-card);
-      border: 1px solid var(--card-border);
-      padding: 40px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
-      position: relative;
-    }
-
-    .exam-top-meta {
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--card-border);
-      padding-bottom: 18px;
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .pill-tags-group {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .tag-sharp {
-      background: #141414;
-      color: var(--accent-cyan);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .tag-sharp-shuffle {
-      background: #141414;
-      color: var(--accent-purple);
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      padding: 4px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .progress-count-text {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      font-weight: 700;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 4px;
-      background: #1a1a1a;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #38bdf8;
-      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* Passage Box (Zero Radius) */
-    .passage-block {
-      background: var(--passage-bg);
-      border: 1px solid var(--card-border);
-      border-left: 4px solid var(--accent-cyan);
-      padding: 20px 24px;
-      margin-bottom: 24px;
-    }
-
-    .passage-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      font-weight: 800;
-      color: var(--accent-cyan);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .passage-quote {
-      font-size: 1.05rem;
-      line-height: 1.65;
-      color: #f1f5f9;
-      font-style: italic;
-    }
-
-    /* Question & Option Cards */
-    .question-headline {
-      font-size: 1.3rem;
-      font-weight: 700;
-      line-height: 1.55;
-      margin-bottom: 24px;
-      letter-spacing: -0.3px;
-      color: var(--text-white);
-    }
-
-    .options-stack {
-      display: grid;
-      gap: 12px;
-      margin-bottom: 26px;
-    }
-
-    .option-card-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      padding: 16px 20px;
-      background: var(--option-bg);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      font-size: 0.98rem;
-      font-weight: 500;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .option-card-btn:hover:not(:disabled) {
-      background: var(--option-hover);
-      border-color: #ffffff;
-    }
-
-    .option-card-btn:disabled {
-      cursor: not-allowed;
-      opacity: 0.95;
-    }
-
-    .opt-content-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .opt-key-prefix {
-      font-weight: 800;
-      font-family: 'JetBrains Mono', monospace;
-      color: #ffffff;
-      background: #1c1c1c;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.88rem;
-      flex-shrink: 0;
-    }
-
-    .option-card-btn.correct-choice {
-      background: var(--correct-bg) !important;
-      border-color: var(--correct-border) !important;
-      color: #86efac;
-    }
-
-    .option-card-btn.correct-choice .opt-key-prefix {
-      background: #22c55e;
-      color: #000000;
-      border-color: #22c55e;
-    }
-
-    .option-card-btn.incorrect-choice {
-      background: var(--incorrect-bg) !important;
-      border-color: var(--incorrect-border) !important;
-      color: #fca5a5;
-    }
-
-    .option-card-btn.incorrect-choice .opt-key-prefix {
-      background: #ef4444;
-      color: #ffffff;
-      border-color: #ef4444;
-    }
-
-    .opt-status-icon {
-      font-size: 1.3rem;
-    }
-
-    /* Explanation Notification Box */
-    .explanation-callout {
-      display: none;
-      padding: 18px 22px;
-      border: 1px solid transparent;
-      margin-bottom: 26px;
-      line-height: 1.6;
-      font-size: 0.96rem;
-    }
-
-    .explanation-callout.correct {
-      background: var(--correct-bg);
-      border-color: var(--correct-border);
-      border-left: 5px solid var(--correct);
-    }
-
-    .explanation-callout.incorrect {
-      background: var(--incorrect-bg);
-      border-color: var(--incorrect-border);
-      border-left: 5px solid var(--incorrect);
-    }
-
-    .callout-header {
-      font-weight: 800;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.05rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    /* Sharp CTA Buttons */
-    .controls-footer {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .btn-action-cta {
-      padding: 14px 34px;
-      background: #ffffff;
-      color: #000000;
-      border: 1px solid #ffffff;
-      font-size: 0.98rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.15s ease;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .btn-action-cta:hover:not(:disabled) {
-      background: #000000;
-      color: #ffffff;
-    }
-
-    .btn-action-cta:disabled {
-      background: #181818;
-      color: var(--text-muted);
-      border-color: #222222;
-      cursor: not-allowed;
-    }
-
-    /* Result Dashboard */
-    #result-dashboard {
-      display: none;
-    }
-
-    .score-hero-banner {
-      text-align: center;
-      padding: 36px 20px;
-      background: #0a0a0a;
-      border: 1px solid var(--card-border);
-      margin-bottom: 36px;
-    }
-
-    .score-big-metric {
-      font-size: 4rem;
-      font-weight: 900;
-      letter-spacing: -2px;
-      color: #ffffff;
-      margin: 10px 0;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .score-big-metric span {
-      color: var(--accent-cyan);
-    }
-
-    .review-record-card {
-      padding: 22px 24px;
-      background: #0d0d0d;
-      border: 1px solid var(--card-border);
-      margin-bottom: 18px;
-    }
-
-    .review-passage-quote {
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      font-style: italic;
-      border-left: 3px solid var(--accent-cyan);
-      padding-left: 12px;
-      margin-bottom: 12px;
-      background: rgba(255, 255, 255, 0.02);
-      padding-top: 8px;
-      padding-bottom: 8px;
-    }
-
-    .record-q-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 12px;
-    }
-
-    .record-row {
-      font-size: 0.96rem;
-      margin-bottom: 6px;
-    }
-
-    .text-green { color: var(--correct); font-weight: 700; }
-    .text-red { color: var(--incorrect); font-weight: 700; }
-
-    @media (max-width: 768px) {
-      .site-nav {
+      body {
+        background-color: var(--bg-black);
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
         flex-direction: column;
-        gap: 14px;
-        padding: 16px 20px;
+        background-image:
+          radial-gradient(
+            circle at 10% 10%,
+            rgba(168, 85, 247, 0.08) 0%,
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 90% 20%,
+            rgba(56, 189, 248, 0.08) 0%,
+            transparent 40%
+          ),
+          linear-gradient(to bottom, #000000 0%, #050505 100%);
+        background-attachment: fixed;
       }
-      .nav-links-menu {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .nav-item-link {
-        padding: 8px 12px;
+
+      /* Top Announcement Banner */
+      .top-banner {
+        background: linear-gradient(
+          90deg,
+          #10b981 0%,
+          #06b6d4 50%,
+          #6366f1 100%
+        );
+        color: #000000;
         font-size: 0.82rem;
+        font-weight: 700;
+        padding: 8px 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        letter-spacing: 0.2px;
       }
+
+      .top-banner .badge-pill {
+        background: #000000;
+        color: #ffffff;
+        font-size: 0.72rem;
+        padding: 2px 8px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      /* Navigation Bar */
+      .site-nav {
+        background: rgba(0, 0, 0, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--card-border);
+        padding: 14px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .brand-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--text-white);
+        font-weight: 800;
+        font-size: 1.25rem;
+        letter-spacing: -0.5px;
+      }
+
+      .brand-mark {
+        background: #ffffff;
+        color: #000000;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        font-weight: 900;
+      }
+
+      /* Header Nav Tabs */
+      .nav-links-menu {
+        display: flex;
+        align-items: center;
+        background: #0f0f0f;
+        padding: 3px;
+        border: 1px solid var(--card-border);
+        gap: 2px;
+      }
+
+      .nav-item-link {
+        text-decoration: none;
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        font-weight: 600;
+        padding: 8px 20px;
+        transition: all 0.15s ease-in-out;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .nav-item-link:hover {
+        color: var(--text-white);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .nav-item-link.active {
+        background: #ffffff;
+        color: #000000;
+        font-weight: 700;
+      }
+
+      .nav-actions-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .status-pill {
+        background: transparent;
+        border: 1px solid rgba(34, 197, 94, 0.4);
+        color: #4ade80;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 6px 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .status-indicator-dot {
+        width: 7px;
+        height: 7px;
+        background: #22c55e;
+        box-shadow: 0 0 8px #22c55e;
+      }
+
+      /* Main Container Workspace */
+      .page-main-wrap {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+      }
+
       .exam-sharp-card {
-        padding: 24px 18px;
+        width: 100%;
+        max-width: 900px;
+        background: var(--bg-card);
+        border: 1px solid var(--card-border);
+        padding: 40px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+        position: relative;
       }
-    }
-  </style>
-</head>
-<body>
 
-  <!-- Top Announcement Strip -->
-  <div class="top-banner">
-    <span><i class="bi bi-cpu-fill"></i> CBSE CLASS 10 ARTIFICIAL INTELLIGENCE (CODE 417) EXAMINATION SUITE</span>
-    <span class="badge-pill">ACTIVE SYSTEM</span>
-  </div>
+      .exam-top-meta {
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--card-border);
+        padding-bottom: 18px;
+      }
 
-  <!-- Navbar with Inter-Page Links -->
-  <nav class="site-nav">
-    <a href="index.html" class="brand-logo">
-      <div class="brand-mark"><i class="bi bi-terminal-fill"></i></div>
-      <span>AI Exam Suite</span>
-    </a>
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
 
-    <!-- Header Navigation Links -->
-    <div class="nav-links-menu">
-      <a href="index.html" class="nav-item-link">
-        <i class="bi bi-1-circle"></i> Exam 1
-      </a>
-      <a href="Exam2.html" class="nav-item-link">
-        <i class="bi bi-2-circle"></i> Exam 2
-      </a>
-      <a href="Exam3.html" class="nav-item-link">
-        <i class="bi bi-3-circle"></i> Exam 3
-      </a>
-      <a href="Exam4.html" class="nav-item-link active">
-        <i class="bi bi-4-circle-fill"></i> Exam 4
-      </a>
+      .pill-tags-group {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .tag-sharp {
+        background: #141414;
+        color: var(--accent-cyan);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        padding: 4px 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .tag-sharp-shuffle {
+        background: #141414;
+        color: var(--accent-purple);
+        border: 1px solid rgba(168, 85, 247, 0.3);
+        padding: 4px 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .progress-count-text {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        font-weight: 700;
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 4px;
+        background: #1a1a1a;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: #38bdf8;
+        transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Passage Box (Zero Radius) */
+      .passage-block {
+        background: var(--passage-bg);
+        border: 1px solid var(--card-border);
+        border-left: 4px solid var(--accent-cyan);
+        padding: 20px 24px;
+        margin-bottom: 24px;
+      }
+
+      .passage-label {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        font-weight: 800;
+        color: var(--accent-cyan);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .passage-quote {
+        font-size: 1.05rem;
+        line-height: 1.65;
+        color: #f1f5f9;
+        font-style: italic;
+      }
+
+      /* Question & Option Cards */
+      .question-headline {
+        font-size: 1.3rem;
+        font-weight: 700;
+        line-height: 1.55;
+        margin-bottom: 24px;
+        letter-spacing: -0.3px;
+        color: var(--text-white);
+      }
+
+      .options-stack {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 26px;
+      }
+
+      .option-card-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 16px 20px;
+        background: var(--option-bg);
+        border: 1px solid var(--card-border);
+        color: var(--text-main);
+        font-size: 0.98rem;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .option-card-btn:hover:not(:disabled) {
+        background: var(--option-hover);
+        border-color: #ffffff;
+      }
+
+      .option-card-btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.95;
+      }
+
+      .opt-content-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .opt-key-prefix {
+        font-weight: 800;
+        font-family: "JetBrains Mono", monospace;
+        color: #ffffff;
+        background: #1c1c1c;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.88rem;
+        flex-shrink: 0;
+      }
+
+      .option-card-btn.correct-choice {
+        background: var(--correct-bg) !important;
+        border-color: var(--correct-border) !important;
+        color: #86efac;
+      }
+
+      .option-card-btn.correct-choice .opt-key-prefix {
+        background: #22c55e;
+        color: #000000;
+        border-color: #22c55e;
+      }
+
+      .option-card-btn.incorrect-choice {
+        background: var(--incorrect-bg) !important;
+        border-color: var(--incorrect-border) !important;
+        color: #fca5a5;
+      }
+
+      .option-card-btn.incorrect-choice .opt-key-prefix {
+        background: #ef4444;
+        color: #ffffff;
+        border-color: #ef4444;
+      }
+
+      .opt-status-icon {
+        font-size: 1.3rem;
+      }
+
+      /* Explanation Notification Box */
+      .explanation-callout {
+        display: none;
+        padding: 18px 22px;
+        border: 1px solid transparent;
+        margin-bottom: 26px;
+        line-height: 1.6;
+        font-size: 0.96rem;
+      }
+
+      .explanation-callout.correct {
+        background: var(--correct-bg);
+        border-color: var(--correct-border);
+        border-left: 5px solid var(--correct);
+      }
+
+      .explanation-callout.incorrect {
+        background: var(--incorrect-bg);
+        border-color: var(--incorrect-border);
+        border-left: 5px solid var(--incorrect);
+      }
+
+      .callout-header {
+        font-weight: 800;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1.05rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Sharp CTA Buttons */
+      .controls-footer {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .btn-action-cta {
+        padding: 14px 34px;
+        background: #ffffff;
+        color: #000000;
+        border: 1px solid #ffffff;
+        font-size: 0.98rem;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.15s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .btn-action-cta:hover:not(:disabled) {
+        background: #000000;
+        color: #ffffff;
+      }
+
+      .btn-action-cta:disabled {
+        background: #181818;
+        color: var(--text-muted);
+        border-color: #222222;
+        cursor: not-allowed;
+      }
+
+      /* Result Dashboard */
+      #result-dashboard {
+        display: none;
+      }
+
+      .score-hero-banner {
+        text-align: center;
+        padding: 36px 20px;
+        background: #0a0a0a;
+        border: 1px solid var(--card-border);
+        margin-bottom: 36px;
+      }
+
+      .score-big-metric {
+        font-size: 4rem;
+        font-weight: 900;
+        letter-spacing: -2px;
+        color: #ffffff;
+        margin: 10px 0;
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .score-big-metric span {
+        color: var(--accent-cyan);
+      }
+
+      .review-record-card {
+        padding: 22px 24px;
+        background: #0d0d0d;
+        border: 1px solid var(--card-border);
+        margin-bottom: 18px;
+      }
+
+      .review-passage-quote {
+        font-size: 0.92rem;
+        color: #cbd5e1;
+        font-style: italic;
+        border-left: 3px solid var(--accent-cyan);
+        padding-left: 12px;
+        margin-bottom: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+      .record-q-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        margin-bottom: 12px;
+      }
+
+      .record-row {
+        font-size: 0.96rem;
+        margin-bottom: 6px;
+      }
+
+      .text-green {
+        color: var(--correct);
+        font-weight: 700;
+      }
+      .text-red {
+        color: var(--incorrect);
+        font-weight: 700;
+      }
+
+      @media (max-width: 768px) {
+        .site-nav {
+          flex-direction: column;
+          gap: 14px;
+          padding: 16px 20px;
+        }
+        .nav-links-menu {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .nav-item-link {
+          padding: 8px 12px;
+          font-size: 0.82rem;
+        }
+        .exam-sharp-card {
+          padding: 24px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Announcement Strip -->
+    <div class="top-banner">
+      <span
+        ><i class="bi bi-cpu-fill"></i> CBSE CLASS 10 ARTIFICIAL INTELLIGENCE
+        (CODE 417) EXAMINATION SUITE</span
+      >
+      <span class="badge-pill">ACTIVE SYSTEM</span>
     </div>
 
-    <div class="nav-actions-right">
-      <div class="status-pill">
-        <span class="status-indicator-dot"></span> Online
+    <!-- Navbar with Inter-Page Links -->
+    <nav class="site-nav">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark"><i class="bi bi-terminal-fill"></i></div>
+        <span>AI Exam Suite</span>
+      </a>
+
+      <!-- Header Navigation Links -->
+      <div class="nav-links-menu">
+        <a href="index.html" class="nav-item-link active">
+          <i class="bi bi-1-circle-fill"></i> Exam 1
+        </a>
+
+        <a href="Exam2.html" class="nav-item-link">
+          <i class="bi bi-2-circle"></i> Exam 2
+        </a>
+
+        <a href="Exam3.html" class="nav-item-link">
+          <i class="bi bi-3-circle"></i> Exam 3
+        </a>
+
+        <a href="Exam4.html" class="nav-item-link">
+          <i class="bi bi-4-circle"></i> Exam 4
+        </a>
+
+        <a href="Homework.html" class="nav-item-link">
+          <i class="bi bi-pencil-square"></i> Homework
+        </a>
       </div>
-    </div>
-  </nav>
 
-  <!-- Content Workspace -->
-  <div class="page-main-wrap">
-    <div class="exam-sharp-card">
-      
-      <!-- Quiz Workspace -->
-      <div id="quiz-workspace">
-        <div class="exam-top-meta">
-          <div class="meta-row">
-            <div class="pill-tags-group">
-              <span class="tag-sharp"><i class="bi bi-book-half"></i> Reading & Case Study • Unit 2: Self-Management</span>
-              <span class="tag-sharp-shuffle"><i class="bi bi-shuffle"></i> Shuffled Sequence</span>
+      <div class="nav-actions-right">
+        <div class="status-pill">
+          <span class="status-indicator-dot"></span> Online
+        </div>
+      </div>
+    </nav>
+
+    <!-- Content Workspace -->
+    <div class="page-main-wrap">
+      <div class="exam-sharp-card">
+        <!-- Quiz Workspace -->
+        <div id="quiz-workspace">
+          <div class="exam-top-meta">
+            <div class="meta-row">
+              <div class="pill-tags-group">
+                <span class="tag-sharp"
+                  ><i class="bi bi-book-half"></i> Reading & Case Study • Unit
+                  2: Self-Management</span
+                >
+                <span class="tag-sharp-shuffle"
+                  ><i class="bi bi-shuffle"></i> Shuffled Sequence</span
+                >
+              </div>
+              <span class="progress-count-text" id="progress-count"
+                >Q 01 / 20</span
+              >
             </div>
-            <span class="progress-count-text" id="progress-count">Q 01 / 20</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-bar"></div>
+            </div>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progress-bar"></div>
-          </div>
+
+          <main>
+            <!-- Passage Container -->
+            <div class="passage-block">
+              <div class="passage-label">
+                <i class="bi bi-quote"></i> Read the Passage / Case Scenario:
+              </div>
+              <div class="passage-quote" id="passage-text">
+                Loading passage...
+              </div>
+            </div>
+
+            <!-- Question -->
+            <div class="question-headline" id="question-text">
+              Loading question...
+            </div>
+
+            <!-- Options Stack -->
+            <div class="options-stack" id="options-container"></div>
+
+            <!-- Explanation -->
+            <div class="explanation-callout" id="explanation-box"></div>
+
+            <!-- CTA Action -->
+            <div class="controls-footer">
+              <button class="btn-action-cta" id="next-btn" disabled>
+                <span>Next Question</span>
+                <i class="bi bi-arrow-right" style="font-size: 1.1rem"></i>
+              </button>
+            </div>
+          </main>
         </div>
 
-        <main>
-          <!-- Passage Container -->
-          <div class="passage-block">
-            <div class="passage-label"><i class="bi bi-quote"></i> Read the Passage / Case Scenario:</div>
-            <div class="passage-quote" id="passage-text">Loading passage...</div>
+        <!-- Result Dashboard -->
+        <div id="result-dashboard">
+          <div class="score-hero-banner">
+            <h2
+              style="
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+              "
+            >
+              Assessment Completed
+            </h2>
+            <div class="score-big-metric">
+              <span id="final-score">0</span> / 20
+            </div>
+            <p
+              id="score-summary"
+              style="color: var(--text-muted); font-size: 1.05rem"
+            ></p>
           </div>
 
-          <!-- Question -->
-          <div class="question-headline" id="question-text">Loading question...</div>
-          
-          <!-- Options Stack -->
-          <div class="options-stack" id="options-container"></div>
-          
-          <!-- Explanation -->
-          <div class="explanation-callout" id="explanation-box"></div>
-          
-          <!-- CTA Action -->
-          <div class="controls-footer">
-            <button class="btn-action-cta" id="next-btn" disabled>
-              <span>Next Question</span> <i class="bi bi-arrow-right" style="font-size: 1.1rem;"></i>
+          <h3
+            style="
+              margin-bottom: 22px;
+              font-weight: 800;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+            "
+          >
+            <i
+              class="bi bi-card-checklist"
+              style="color: var(--accent-cyan)"
+            ></i>
+            Comprehensive Review Record
+          </h3>
+          <div id="review-list"></div>
+
+          <div class="controls-footer" style="margin-top: 28px">
+            <button class="btn-action-cta" onclick="startNewExam()">
+              <i class="bi bi-arrow-clockwise"></i> Retake Exam
             </button>
           </div>
-        </main>
-      </div>
-
-      <!-- Result Dashboard -->
-      <div id="result-dashboard">
-        <div class="score-hero-banner">
-          <h2 style="font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">Assessment Completed</h2>
-          <div class="score-big-metric"><span id="final-score">0</span> / 20</div>
-          <p id="score-summary" style="color: var(--text-muted); font-size: 1.05rem;"></p>
-        </div>
-
-        <h3 style="margin-bottom: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px;">
-          <i class="bi bi-card-checklist" style="color: var(--accent-cyan);"></i> Comprehensive Review Record
-        </h3>
-        <div id="review-list"></div>
-
-        <div class="controls-footer" style="margin-top: 28px;">
-          <button class="btn-action-cta" onclick="startNewExam()">
-            <i class="bi bi-arrow-clockwise"></i> Retake Exam
-          </button>
         </div>
       </div>
-
     </div>
-  </div>
 
-<script>
-// 20 Standard CBSE Class 10 Unit 2 Reading & Case-Based MCQs
-const masterQuizData = [
-  {
-    passage: "Rahul is facing an unexpected surprise test in mathematics tomorrow. He immediately tells himself: 'I am completely terrible at numbers and I am definitely going to fail.' Because of this negative thought, he experiences extreme anxiety, skips dinner, and refuses to study at all.",
-    q: "According to the 'ABC of Stress Management' model, Rahul's internal thought ('I am terrible at numbers and will fail') represents which component?",
-    options: [
-      "Adversity (the external event)",
-      "Belief (the way one perceives and interprets the event)",
-      "Consequence (the emotional and behavioral reaction)",
-      "Capacity (the mental stamina)"
-    ],
-    correct: 1,
-    reason: "In the ABC model, 'B' represents Beliefs—the way you process, evaluate, and interpret the stressful event (Adversity). Negative beliefs directly lead to distressful Consequences."
-  },
-  {
-    passage: "Priya plays badminton on the school court for 45 minutes every evening after completing her heavy AI coursework. She observes that after playing, her mental fatigue disappears, her mood is elevated, and she can focus much better on her evening revision.",
-    q: "Why does physical exercise and sports serve as an effective stress management technique for Priya?",
-    options: [
-      "It completely eliminates the need for completing academic assignments",
-      "It triggers the release of endorphins (natural mood elevators) and enhances blood circulation",
-      "It uses up all bodily glucose so the brain stops thinking",
-      "It ensures that board exam question papers become simpler"
-    ],
-    correct: 1,
-    reason: "Engaging in sports and physical exercise stimulates the production of endorphins—the body's natural chemicals that improve mood and relieve mental stress."
-  },
-  {
-    passage: "Aman stays up late solving difficult coding challenges and training machine learning algorithms simply because he finds joy, deep curiosity, and personal satisfaction in building intelligent systems, without expecting any trophy or cash prize.",
-    q: "Aman's behavior is driven by which type of motivation?",
-    options: [
-      "Extrinsic Motivation",
-      "Intrinsic Motivation",
-      "Peer-induced compulsion",
-      "Fear-based motivation"
-    ],
-    correct: 1,
-    reason: "Intrinsic motivation comes from within an individual, fueled by genuine interest, curiosity, and the personal pleasure of mastering a skill."
-  },
-  {
-    passage: "Rohan states his study target as: 'I want to get better at Python programming.' His teacher advises him to rewrite it as: 'I will write and execute 20 Python programs on loops and lists by 6:00 PM this Sunday.'",
-    q: "Which vital parameters of the SMART goal framework did Rohan's teacher introduce into his goal?",
-    options: [
-      "Specific, Measurable, and Time-bound",
-      "Subjective, Moderate, and Temporary",
-      "Strict, Mandatory, and Theoretical",
-      "Spiritual, Mental, and Tactical"
-    ],
-    correct: 0,
-    reason: "The revised goal is Specific (Python loops and lists), Measurable (20 programs), and Time-bound (by 6:00 PM this Sunday)."
-  },
-  {
-    passage: "Whenever Kabir sits down to study his AI textbook, frequent social media notifications on his smartphone distract him. He decides to place his phone in another room, set a dedicated 50-minute study timer, and focus solely on his chapter without checking messages.",
-    q: "Which core pillar of working independently is demonstrated by Kabir's actions?",
-    options: [
-      "Self-Regulation (managing impulses and maintaining disciplined focus)",
-      "External coercion",
-      "Unsupervised isolation",
-      "Extrinsic reward seeking"
-    ],
-    correct: 0,
-    reason: "Self-regulation is the ability to monitor and control our impulses, thoughts, and environment to maintain focus and achieve desired goals."
-  },
-  {
-    passage: "Neha has five project assignments due next week and feels overwhelmed. Instead of panicking, she creates a daily checklist, lists tasks in order of priority (urgent vs important), and assigns dedicated time blocks for each subject.",
-    q: "Which stress management and self-management practice is Neha utilizing?",
-    options: [
-      "Time Management",
-      "Habitual Procrastination",
-      "Continuous Multitasking",
-      "Passive Avoidance"
-    ],
-    correct: 0,
-    reason: "Time management involves prioritizing tasks, scheduling work efficiently, and avoiding last-minute cramming to keep stress levels low."
-  },
-  {
-    passage: "Tanmay has been sleeping only 3 to 4 hours every night for the past two weeks while cramming for exams. As a result, he suffers from frequent headaches, physical exhaustion, irritability, and cannot remember basic concepts during class.",
-    q: "What is the root cause of Tanmay's acute stress and mental fatigue?",
-    options: [
-      "Physical stressor caused by severe sleep deprivation",
-      "Lack of extrinsic motivation",
-      "Semantic linguistic barriers",
-      "Overuse of SMART goal setting"
-    ],
-    correct: 0,
-    reason: "Depriving the body of 7 to 8 hours of essential sleep causes physical stress, impairs brain memory consolidation, and reduces immunity."
-  },
-  {
-    passage: "Right before delivering her keynote presentation on AI Ethics to the entire school assembly, Shreya notices her hands trembling and heart racing. She sits down, closes her eyes, and practices deep, rhythmic breathing (Pranayama) for 3 minutes.",
-    q: "How does deep breathing and meditation help Shreya regain control?",
-    options: [
-      "It activates the body's relaxation response and calms the nervous system",
-      "It eliminates the need to speak before the audience",
-      "It makes the audience forget the presentation topic",
-      "It replaces all preparation with instant photographic memory"
-    ],
-    correct: 0,
-    reason: "Deep breathing techniques (Yoga/Meditation) oxygenate the brain, reduce heart rate, lower stress hormones (cortisol), and restore mental composure."
-  },
-  {
-    passage: "Kunal studies rigorously for the regional science Olympiad exclusively because his parents promised to buy him a new high-end smartphone if he ranks in the top 3 merit list.",
-    q: "Kunal's dedication is an example of which kind of motivation?",
-    options: [
-      "Intrinsic Motivation",
-      "Extrinsic Motivation",
-      "Self-Actualization",
-      "Autonomous regulation"
-    ],
-    correct: 1,
-    reason: "Extrinsic motivation is driven by external incentives, material rewards, praise, grades, or the desire to avoid punishment."
-  },
-  {
-    passage: "Before drafting his board exam timetable, Dev writes down two columns: 'Subjects where I solve problems quickly (Math & Logic)' and 'Areas where I need more practice (Speed writing & Biology terms)' to allocate extra hours where needed.",
-    q: "Which fundamental aspect of self-management is Dev demonstrating?",
-    options: [
-      "Self-Awareness (identifying one's own strengths and weaknesses)",
-      "Self-Doubt",
-      "Self-Centeredness",
-      "External Dependency"
-    ],
-    correct: 0,
-    reason: "Self-awareness is having a realistic, conscious understanding of one's strengths, weaknesses, talents, and improvement areas."
-  },
-  {
-    passage: "Vikram continuously delays working on his AI Project portfolio, telling himself 'I still have two weeks left.' On the night before submission, he panics, stays awake all night, and submits an incomplete file with coding bugs.",
-    q: "What negative behavioral habit caused Vikram's distress and poor performance?",
-    options: [
-      "Procrastination (postponing tasks until the eleventh hour)",
-      "Disciplined Self-Regulation",
-      "Intrinsic Motivation",
-      "Strict Time-Bound Planning"
-    ],
-    correct: 0,
-    reason: "Procrastination is the habit of delaying necessary tasks until the last minute, resulting in severe crisis, acute stress, and subpar results."
-  },
-  {
-    passage: "When an unexpected bug crashed her OpenCV computer vision code, instead of shouting 'I am a failure and I quit!', Meera said: 'This error shows me where my logic is missing. Let me debug it step by step and learn how it works.'",
-    q: "Which constructive mental attitude helped Meera overcome the stressful situation?",
-    options: [
-      "Positive Attitude and Growth Mindset",
-      "Blaming external hardware",
-      "Passive resignation",
-      "Extreme emotional reactivity"
-    ],
-    correct: 0,
-    reason: "Maintaining a positive attitude helps reframe setbacks as learning opportunities and shifts focus from despair to problem-solving."
-  },
-  {
-    passage: "After finishing an intense three-hour mock examination, Aditya spends 25 minutes walking through a quiet, lush green municipal park, listening to birds and observing nature.",
-    q: "How does a nature walk in green surroundings aid in stress reduction?",
-    options: [
-      "It refreshes the senses, lowers mental fatigue, and promotes psychological calm",
-      "It automatically finishes homework assignments",
-      "It reduces the syllabus of the next examination",
-      "It isolates the student permanently from social interactions"
-    ],
-    correct: 0,
-    reason: "Spending time in nature and natural green spaces calms the sensory system, reduces mental fatigue, and rejuvenates overall well-being."
-  },
-  {
-    passage: "A student sets a revision target: 'I will read and completely memorize all 12 chapters of Science and Social Science in the next 2 hours before dinner.'",
-    q: "Which vital criteria of the SMART goal framework does this target violate?",
-    options: [
-      "Achievable and Realistic (A & R)",
-      "Spoken and Written",
-      "Short and Simple",
-      "Sequential and Social"
-    ],
-    correct: 0,
-    reason: "Memorizing 12 heavy chapters in 2 hours is unrealistic and unachievable, which leads to inevitable failure and increased stress."
-  },
-  {
-    passage: "Ankit has been having frequent arguments with his close friends and faces severe peer pressure to join late-night parties, which conflicts with his family rules and exam schedule, leaving him distressed.",
-    q: "The stress experienced by Ankit falls under which category of stressors?",
-    options: [
-      "Social Stressors (interpersonal conflicts and peer pressure)",
-      "Physical Stressors",
-      "Environmental Noise Stressors",
-      "Technological Glitches"
-    ],
-    correct: 0,
-    reason: "Social stressors arise from relationship challenges, social expectations, family friction, and peer group pressure."
-  },
-  {
-    passage: "Tina is given an open-ended AI assignment. Without waiting for teacher reminders, she identifies the necessary datasets, structures her project timeline, tracks her own progress, and completes the submission three days early.",
-    q: "Tina exemplifies which important lifelong employability skill?",
-    options: [
-      "Ability to Work Independently",
-      "Excessive dependence on authority",
-      "Reluctance to take initiative",
-      "Rigid multitasking"
-    ],
-    correct: 0,
-    reason: "Working independently means taking personal initiative, self-monitoring, managing time, and delivering quality output without needing constant supervision."
-  },
-  {
-    passage: "During examination week, Karan replaces his regular balanced meals with oily street food, excessive caffeine, and energy drinks, leading to acidity, sluggishness, and poor concentration during tests.",
-    q: "Which stress management dimension did Karan neglect?",
-    options: [
-      "Healthy Diet and Nutrition",
-      "Verbal Encoding",
-      "Extrinsic Goal Setting",
-      "Passive Listening"
-    ],
-    correct: 0,
-    reason: "A balanced, nutrient-rich diet provides steady energy levels and supports brain functions, while excessive junk food and caffeine increase physiological stress."
-  },
-  {
-    passage: "A software mentor instructs an AI intern: 'Your target is to reduce model error rate below 5% by the end of the second sprint on October 31st.'",
-    q: "In the SMART framework, having the specific deadline of 'October 31st' represents:",
-    options: [
-      "Time-bound (T)",
-      "Theoretical (T)",
-      "Temporary (T)",
-      "Task-based (T)"
-    ],
-    correct: 0,
-    reason: "In the SMART criteria, 'T' stands for Time-bound, meaning a clear deadline is set to provide focus and measurable progress tracking."
-  },
-  {
-    passage: "Varun experiences sweaty palms, rapid breathing, and dry mouth whenever he is asked to stand on stage for public speaking.",
-    q: "These physiological reactions of the body under pressure are classified as:",
-    options: [
-      "Physical symptoms/responses to stress",
-      "Signs of complete linguistic failure",
-      "Permanent cognitive disorders",
-      "Intrinsic feedback loops"
-    ],
-    correct: 0,
-    reason: "Sweating, elevated heart rate, and dry mouth are classic physical responses of the autonomic nervous system when encountering a stressor."
-  },
-  {
-    passage: "An AI student reflects: 'I know my coding strengths (Self-Awareness), I work passionately on computer vision because I love it (Self-Motivation), and I turn off video games to finish my homework on time (Self-Regulation).'",
-    q: "Together, these three interconnected components form the foundation for:",
-    options: [
-      "The Ability to Work Independently",
-      "Extrinsic stress development",
-      "Semantic communication barriers",
-      "Social isolation"
-    ],
-    correct: 0,
-    reason: "Self-Awareness, Self-Motivation, and Self-Regulation are the three core foundational pillars of becoming an independent and self-managed individual."
-  }
-];
+    <script>
+      // 20 Standard CBSE Class 10 Unit 2 Reading & Case-Based MCQs
+      const masterQuizData = [
+        {
+          passage:
+            "Rahul is facing an unexpected surprise test in mathematics tomorrow. He immediately tells himself: 'I am completely terrible at numbers and I am definitely going to fail.' Because of this negative thought, he experiences extreme anxiety, skips dinner, and refuses to study at all.",
+          q: "According to the 'ABC of Stress Management' model, Rahul's internal thought ('I am terrible at numbers and will fail') represents which component?",
+          options: [
+            "Adversity (the external event)",
+            "Belief (the way one perceives and interprets the event)",
+            "Consequence (the emotional and behavioral reaction)",
+            "Capacity (the mental stamina)",
+          ],
+          correct: 1,
+          reason:
+            "In the ABC model, 'B' represents Beliefs—the way you process, evaluate, and interpret the stressful event (Adversity). Negative beliefs directly lead to distressful Consequences.",
+        },
+        {
+          passage:
+            "Priya plays badminton on the school court for 45 minutes every evening after completing her heavy AI coursework. She observes that after playing, her mental fatigue disappears, her mood is elevated, and she can focus much better on her evening revision.",
+          q: "Why does physical exercise and sports serve as an effective stress management technique for Priya?",
+          options: [
+            "It completely eliminates the need for completing academic assignments",
+            "It triggers the release of endorphins (natural mood elevators) and enhances blood circulation",
+            "It uses up all bodily glucose so the brain stops thinking",
+            "It ensures that board exam question papers become simpler",
+          ],
+          correct: 1,
+          reason:
+            "Engaging in sports and physical exercise stimulates the production of endorphins—the body's natural chemicals that improve mood and relieve mental stress.",
+        },
+        {
+          passage:
+            "Aman stays up late solving difficult coding challenges and training machine learning algorithms simply because he finds joy, deep curiosity, and personal satisfaction in building intelligent systems, without expecting any trophy or cash prize.",
+          q: "Aman's behavior is driven by which type of motivation?",
+          options: [
+            "Extrinsic Motivation",
+            "Intrinsic Motivation",
+            "Peer-induced compulsion",
+            "Fear-based motivation",
+          ],
+          correct: 1,
+          reason:
+            "Intrinsic motivation comes from within an individual, fueled by genuine interest, curiosity, and the personal pleasure of mastering a skill.",
+        },
+        {
+          passage:
+            "Rohan states his study target as: 'I want to get better at Python programming.' His teacher advises him to rewrite it as: 'I will write and execute 20 Python programs on loops and lists by 6:00 PM this Sunday.'",
+          q: "Which vital parameters of the SMART goal framework did Rohan's teacher introduce into his goal?",
+          options: [
+            "Specific, Measurable, and Time-bound",
+            "Subjective, Moderate, and Temporary",
+            "Strict, Mandatory, and Theoretical",
+            "Spiritual, Mental, and Tactical",
+          ],
+          correct: 0,
+          reason:
+            "The revised goal is Specific (Python loops and lists), Measurable (20 programs), and Time-bound (by 6:00 PM this Sunday).",
+        },
+        {
+          passage:
+            "Whenever Kabir sits down to study his AI textbook, frequent social media notifications on his smartphone distract him. He decides to place his phone in another room, set a dedicated 50-minute study timer, and focus solely on his chapter without checking messages.",
+          q: "Which core pillar of working independently is demonstrated by Kabir's actions?",
+          options: [
+            "Self-Regulation (managing impulses and maintaining disciplined focus)",
+            "External coercion",
+            "Unsupervised isolation",
+            "Extrinsic reward seeking",
+          ],
+          correct: 0,
+          reason:
+            "Self-regulation is the ability to monitor and control our impulses, thoughts, and environment to maintain focus and achieve desired goals.",
+        },
+        {
+          passage:
+            "Neha has five project assignments due next week and feels overwhelmed. Instead of panicking, she creates a daily checklist, lists tasks in order of priority (urgent vs important), and assigns dedicated time blocks for each subject.",
+          q: "Which stress management and self-management practice is Neha utilizing?",
+          options: [
+            "Time Management",
+            "Habitual Procrastination",
+            "Continuous Multitasking",
+            "Passive Avoidance",
+          ],
+          correct: 0,
+          reason:
+            "Time management involves prioritizing tasks, scheduling work efficiently, and avoiding last-minute cramming to keep stress levels low.",
+        },
+        {
+          passage:
+            "Tanmay has been sleeping only 3 to 4 hours every night for the past two weeks while cramming for exams. As a result, he suffers from frequent headaches, physical exhaustion, irritability, and cannot remember basic concepts during class.",
+          q: "What is the root cause of Tanmay's acute stress and mental fatigue?",
+          options: [
+            "Physical stressor caused by severe sleep deprivation",
+            "Lack of extrinsic motivation",
+            "Semantic linguistic barriers",
+            "Overuse of SMART goal setting",
+          ],
+          correct: 0,
+          reason:
+            "Depriving the body of 7 to 8 hours of essential sleep causes physical stress, impairs brain memory consolidation, and reduces immunity.",
+        },
+        {
+          passage:
+            "Right before delivering her keynote presentation on AI Ethics to the entire school assembly, Shreya notices her hands trembling and heart racing. She sits down, closes her eyes, and practices deep, rhythmic breathing (Pranayama) for 3 minutes.",
+          q: "How does deep breathing and meditation help Shreya regain control?",
+          options: [
+            "It activates the body's relaxation response and calms the nervous system",
+            "It eliminates the need to speak before the audience",
+            "It makes the audience forget the presentation topic",
+            "It replaces all preparation with instant photographic memory",
+          ],
+          correct: 0,
+          reason:
+            "Deep breathing techniques (Yoga/Meditation) oxygenate the brain, reduce heart rate, lower stress hormones (cortisol), and restore mental composure.",
+        },
+        {
+          passage:
+            "Kunal studies rigorously for the regional science Olympiad exclusively because his parents promised to buy him a new high-end smartphone if he ranks in the top 3 merit list.",
+          q: "Kunal's dedication is an example of which kind of motivation?",
+          options: [
+            "Intrinsic Motivation",
+            "Extrinsic Motivation",
+            "Self-Actualization",
+            "Autonomous regulation",
+          ],
+          correct: 1,
+          reason:
+            "Extrinsic motivation is driven by external incentives, material rewards, praise, grades, or the desire to avoid punishment.",
+        },
+        {
+          passage:
+            "Before drafting his board exam timetable, Dev writes down two columns: 'Subjects where I solve problems quickly (Math & Logic)' and 'Areas where I need more practice (Speed writing & Biology terms)' to allocate extra hours where needed.",
+          q: "Which fundamental aspect of self-management is Dev demonstrating?",
+          options: [
+            "Self-Awareness (identifying one's own strengths and weaknesses)",
+            "Self-Doubt",
+            "Self-Centeredness",
+            "External Dependency",
+          ],
+          correct: 0,
+          reason:
+            "Self-awareness is having a realistic, conscious understanding of one's strengths, weaknesses, talents, and improvement areas.",
+        },
+        {
+          passage:
+            "Vikram continuously delays working on his AI Project portfolio, telling himself 'I still have two weeks left.' On the night before submission, he panics, stays awake all night, and submits an incomplete file with coding bugs.",
+          q: "What negative behavioral habit caused Vikram's distress and poor performance?",
+          options: [
+            "Procrastination (postponing tasks until the eleventh hour)",
+            "Disciplined Self-Regulation",
+            "Intrinsic Motivation",
+            "Strict Time-Bound Planning",
+          ],
+          correct: 0,
+          reason:
+            "Procrastination is the habit of delaying necessary tasks until the last minute, resulting in severe crisis, acute stress, and subpar results.",
+        },
+        {
+          passage:
+            "When an unexpected bug crashed her OpenCV computer vision code, instead of shouting 'I am a failure and I quit!', Meera said: 'This error shows me where my logic is missing. Let me debug it step by step and learn how it works.'",
+          q: "Which constructive mental attitude helped Meera overcome the stressful situation?",
+          options: [
+            "Positive Attitude and Growth Mindset",
+            "Blaming external hardware",
+            "Passive resignation",
+            "Extreme emotional reactivity",
+          ],
+          correct: 0,
+          reason:
+            "Maintaining a positive attitude helps reframe setbacks as learning opportunities and shifts focus from despair to problem-solving.",
+        },
+        {
+          passage:
+            "After finishing an intense three-hour mock examination, Aditya spends 25 minutes walking through a quiet, lush green municipal park, listening to birds and observing nature.",
+          q: "How does a nature walk in green surroundings aid in stress reduction?",
+          options: [
+            "It refreshes the senses, lowers mental fatigue, and promotes psychological calm",
+            "It automatically finishes homework assignments",
+            "It reduces the syllabus of the next examination",
+            "It isolates the student permanently from social interactions",
+          ],
+          correct: 0,
+          reason:
+            "Spending time in nature and natural green spaces calms the sensory system, reduces mental fatigue, and rejuvenates overall well-being.",
+        },
+        {
+          passage:
+            "A student sets a revision target: 'I will read and completely memorize all 12 chapters of Science and Social Science in the next 2 hours before dinner.'",
+          q: "Which vital criteria of the SMART goal framework does this target violate?",
+          options: [
+            "Achievable and Realistic (A & R)",
+            "Spoken and Written",
+            "Short and Simple",
+            "Sequential and Social",
+          ],
+          correct: 0,
+          reason:
+            "Memorizing 12 heavy chapters in 2 hours is unrealistic and unachievable, which leads to inevitable failure and increased stress.",
+        },
+        {
+          passage:
+            "Ankit has been having frequent arguments with his close friends and faces severe peer pressure to join late-night parties, which conflicts with his family rules and exam schedule, leaving him distressed.",
+          q: "The stress experienced by Ankit falls under which category of stressors?",
+          options: [
+            "Social Stressors (interpersonal conflicts and peer pressure)",
+            "Physical Stressors",
+            "Environmental Noise Stressors",
+            "Technological Glitches",
+          ],
+          correct: 0,
+          reason:
+            "Social stressors arise from relationship challenges, social expectations, family friction, and peer group pressure.",
+        },
+        {
+          passage:
+            "Tina is given an open-ended AI assignment. Without waiting for teacher reminders, she identifies the necessary datasets, structures her project timeline, tracks her own progress, and completes the submission three days early.",
+          q: "Tina exemplifies which important lifelong employability skill?",
+          options: [
+            "Ability to Work Independently",
+            "Excessive dependence on authority",
+            "Reluctance to take initiative",
+            "Rigid multitasking",
+          ],
+          correct: 0,
+          reason:
+            "Working independently means taking personal initiative, self-monitoring, managing time, and delivering quality output without needing constant supervision.",
+        },
+        {
+          passage:
+            "During examination week, Karan replaces his regular balanced meals with oily street food, excessive caffeine, and energy drinks, leading to acidity, sluggishness, and poor concentration during tests.",
+          q: "Which stress management dimension did Karan neglect?",
+          options: [
+            "Healthy Diet and Nutrition",
+            "Verbal Encoding",
+            "Extrinsic Goal Setting",
+            "Passive Listening",
+          ],
+          correct: 0,
+          reason:
+            "A balanced, nutrient-rich diet provides steady energy levels and supports brain functions, while excessive junk food and caffeine increase physiological stress.",
+        },
+        {
+          passage:
+            "A software mentor instructs an AI intern: 'Your target is to reduce model error rate below 5% by the end of the second sprint on October 31st.'",
+          q: "In the SMART framework, having the specific deadline of 'October 31st' represents:",
+          options: [
+            "Time-bound (T)",
+            "Theoretical (T)",
+            "Temporary (T)",
+            "Task-based (T)",
+          ],
+          correct: 0,
+          reason:
+            "In the SMART criteria, 'T' stands for Time-bound, meaning a clear deadline is set to provide focus and measurable progress tracking.",
+        },
+        {
+          passage:
+            "Varun experiences sweaty palms, rapid breathing, and dry mouth whenever he is asked to stand on stage for public speaking.",
+          q: "These physiological reactions of the body under pressure are classified as:",
+          options: [
+            "Physical symptoms/responses to stress",
+            "Signs of complete linguistic failure",
+            "Permanent cognitive disorders",
+            "Intrinsic feedback loops",
+          ],
+          correct: 0,
+          reason:
+            "Sweating, elevated heart rate, and dry mouth are classic physical responses of the autonomic nervous system when encountering a stressor.",
+        },
+        {
+          passage:
+            "An AI student reflects: 'I know my coding strengths (Self-Awareness), I work passionately on computer vision because I love it (Self-Motivation), and I turn off video games to finish my homework on time (Self-Regulation).'",
+          q: "Together, these three interconnected components form the foundation for:",
+          options: [
+            "The Ability to Work Independently",
+            "Extrinsic stress development",
+            "Semantic communication barriers",
+            "Social isolation",
+          ],
+          correct: 0,
+          reason:
+            "Self-Awareness, Self-Motivation, and Self-Regulation are the three core foundational pillars of becoming an independent and self-managed individual.",
+        },
+      ];
 
-// Fisher-Yates (Knuth) Shuffle Algorithm
-function shuffleQuestions(array) {
-  const shuffled = JSON.parse(JSON.stringify(array));
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
-}
+      // Fisher-Yates (Knuth) Shuffle Algorithm
+      function shuffleQuestions(array) {
+        const shuffled = JSON.parse(JSON.stringify(array));
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled;
+      }
 
-let quizData = [];
-let currentIndex = 0;
-let score = 0;
-let userAnswers = [];
+      let quizData = [];
+      let currentIndex = 0;
+      let score = 0;
+      let userAnswers = [];
 
-const progressCount = document.getElementById("progress-count");
-const progressBar = document.getElementById("progress-bar");
-const passageText = document.getElementById("passage-text");
-const questionText = document.getElementById("question-text");
-const optionsContainer = document.getElementById("options-container");
-const explanationBox = document.getElementById("explanation-box");
-const nextBtn = document.getElementById("next-btn");
+      const progressCount = document.getElementById("progress-count");
+      const progressBar = document.getElementById("progress-bar");
+      const passageText = document.getElementById("passage-text");
+      const questionText = document.getElementById("question-text");
+      const optionsContainer = document.getElementById("options-container");
+      const explanationBox = document.getElementById("explanation-box");
+      const nextBtn = document.getElementById("next-btn");
 
-const quizWorkspace = document.getElementById("quiz-workspace");
-const resultDashboard = document.getElementById("result-dashboard");
-const finalScore = document.getElementById("final-score");
-const scoreSummary = document.getElementById("score-summary");
-const reviewList = document.getElementById("review-list");
+      const quizWorkspace = document.getElementById("quiz-workspace");
+      const resultDashboard = document.getElementById("result-dashboard");
+      const finalScore = document.getElementById("final-score");
+      const scoreSummary = document.getElementById("score-summary");
+      const reviewList = document.getElementById("review-list");
 
-function startNewExam() {
-  quizData = shuffleQuestions(masterQuizData);
-  currentIndex = 0;
-  score = 0;
-  userAnswers = [];
-  
-  resultDashboard.style.display = "none";
-  quizWorkspace.style.display = "block";
-  nextBtn.innerHTML = `<span>Next Question</span> <i class="bi bi-arrow-right" style="font-size: 1.1rem;"></i>`;
-  
-  loadQuestion();
-}
+      function startNewExam() {
+        quizData = shuffleQuestions(masterQuizData);
+        currentIndex = 0;
+        score = 0;
+        userAnswers = [];
 
-function loadQuestion() {
-  const currentQ = quizData[currentIndex];
-  
-  const numStr = (currentIndex + 1).toString().padStart(2, '0');
-  progressCount.innerText = `Q ${numStr} / ${quizData.length}`;
-  progressBar.style.width = `${((currentIndex) / quizData.length) * 100}%`;
-  
-  passageText.innerText = `"${currentQ.passage}"`;
-  questionText.innerText = `${currentIndex + 1}. ${currentQ.q}`;
-  
-  optionsContainer.innerHTML = "";
-  explanationBox.style.display = "none";
-  explanationBox.className = "explanation-callout";
-  nextBtn.disabled = true;
+        resultDashboard.style.display = "none";
+        quizWorkspace.style.display = "block";
+        nextBtn.innerHTML = `<span>Next Question</span> <i class="bi bi-arrow-right" style="font-size: 1.1rem;"></i>`;
 
-  const prefixes = ["A", "B", "C", "D"];
-  currentQ.options.forEach((opt, idx) => {
-    const btn = document.createElement("button");
-    btn.className = "option-card-btn";
-    btn.innerHTML = `
+        loadQuestion();
+      }
+
+      function loadQuestion() {
+        const currentQ = quizData[currentIndex];
+
+        const numStr = (currentIndex + 1).toString().padStart(2, "0");
+        progressCount.innerText = `Q ${numStr} / ${quizData.length}`;
+        progressBar.style.width = `${(currentIndex / quizData.length) * 100}%`;
+
+        passageText.innerText = `"${currentQ.passage}"`;
+        questionText.innerText = `${currentIndex + 1}. ${currentQ.q}`;
+
+        optionsContainer.innerHTML = "";
+        explanationBox.style.display = "none";
+        explanationBox.className = "explanation-callout";
+        nextBtn.disabled = true;
+
+        const prefixes = ["A", "B", "C", "D"];
+        currentQ.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "option-card-btn";
+          btn.innerHTML = `
       <div class="opt-content-left">
         <span class="opt-key-prefix">${prefixes[idx]}</span>
         <span>${opt}</span>
       </div>
       <span class="opt-status-icon" id="opt-icon-${idx}"></span>
     `;
-    btn.onclick = () => selectOption(idx);
-    optionsContainer.appendChild(btn);
-  });
-}
+          btn.onclick = () => selectOption(idx);
+          optionsContainer.appendChild(btn);
+        });
+      }
 
-function selectOption(selectedIdx) {
-  const currentQ = quizData[currentIndex];
-  const buttons = optionsContainer.querySelectorAll(".option-card-btn");
-  
-  // Disable all options once clicked
-  buttons.forEach(btn => btn.disabled = true);
-  
-  const isCorrect = (selectedIdx === currentQ.correct);
-  userAnswers.push({
-    passage: currentQ.passage,
-    question: currentQ.q,
-    options: currentQ.options,
-    selected: selectedIdx,
-    correct: currentQ.correct,
-    reason: currentQ.reason,
-    isCorrect: isCorrect
-  });
+      function selectOption(selectedIdx) {
+        const currentQ = quizData[currentIndex];
+        const buttons = optionsContainer.querySelectorAll(".option-card-btn");
 
-  if (isCorrect) {
-    score++;
-    buttons[selectedIdx].classList.add("correct-choice");
-    document.getElementById(`opt-icon-${selectedIdx}`).innerHTML = `<i class="bi bi-check-lg text-green"></i>`;
-    
-    explanationBox.classList.add("correct");
-    explanationBox.innerHTML = `
+        // Disable all options once clicked
+        buttons.forEach((btn) => (btn.disabled = true));
+
+        const isCorrect = selectedIdx === currentQ.correct;
+        userAnswers.push({
+          passage: currentQ.passage,
+          question: currentQ.q,
+          options: currentQ.options,
+          selected: selectedIdx,
+          correct: currentQ.correct,
+          reason: currentQ.reason,
+          isCorrect: isCorrect,
+        });
+
+        if (isCorrect) {
+          score++;
+          buttons[selectedIdx].classList.add("correct-choice");
+          document.getElementById(`opt-icon-${selectedIdx}`).innerHTML =
+            `<i class="bi bi-check-lg text-green"></i>`;
+
+          explanationBox.classList.add("correct");
+          explanationBox.innerHTML = `
       <div class="callout-header text-green">
         <i class="bi bi-check-lg"></i> Correct Answer
       </div>
       <div><strong>Textbook Meaning:</strong> ${currentQ.reason}</div>
     `;
-  } else {
-    buttons[selectedIdx].classList.add("incorrect-choice");
-    document.getElementById(`opt-icon-${selectedIdx}`).innerHTML = `<i class="bi bi-x-lg text-red"></i>`;
-    
-    buttons[currentQ.correct].classList.add("correct-choice");
-    document.getElementById(`opt-icon-${currentQ.correct}`).innerHTML = `<i class="bi bi-check-lg text-green"></i>`;
-    
-    explanationBox.classList.add("incorrect");
-    explanationBox.innerHTML = `
+        } else {
+          buttons[selectedIdx].classList.add("incorrect-choice");
+          document.getElementById(`opt-icon-${selectedIdx}`).innerHTML =
+            `<i class="bi bi-x-lg text-red"></i>`;
+
+          buttons[currentQ.correct].classList.add("correct-choice");
+          document.getElementById(`opt-icon-${currentQ.correct}`).innerHTML =
+            `<i class="bi bi-check-lg text-green"></i>`;
+
+          explanationBox.classList.add("incorrect");
+          explanationBox.innerHTML = `
       <div class="callout-header text-red">
         <i class="bi bi-x-lg"></i> Incorrect Choice
       </div>
       <div><strong>Correct Answer:</strong> <em>${currentQ.options[currentQ.correct]}</em></div>
       <div style="margin-top: 4px;"><strong>Textbook Meaning:</strong> ${currentQ.reason}</div>
     `;
-  }
+        }
 
-  explanationBox.style.display = "block";
-  nextBtn.disabled = false;
-  if (currentIndex === quizData.length - 1) {
-    nextBtn.innerHTML = `<span>View Results</span> <i class="bi bi-trophy-fill"></i>`;
-  }
-}
+        explanationBox.style.display = "block";
+        nextBtn.disabled = false;
+        if (currentIndex === quizData.length - 1) {
+          nextBtn.innerHTML = `<span>View Results</span> <i class="bi bi-trophy-fill"></i>`;
+        }
+      }
 
-nextBtn.onclick = () => {
-  if (currentIndex < quizData.length - 1) {
-    currentIndex++;
-    loadQuestion();
-  } else {
-    showResults();
-  }
-};
+      nextBtn.onclick = () => {
+        if (currentIndex < quizData.length - 1) {
+          currentIndex++;
+          loadQuestion();
+        } else {
+          showResults();
+        }
+      };
 
-function showResults() {
-  quizWorkspace.style.display = "none";
-  resultDashboard.style.display = "block";
+      function showResults() {
+        quizWorkspace.style.display = "none";
+        resultDashboard.style.display = "block";
 
-  const percentage = Math.round((score / quizData.length) * 100);
-  finalScore.innerText = `${score}`;
-  
-  let summaryText = "";
-  if (percentage >= 90) summaryText = `Outstanding reading & analytical comprehension! Full mastery achieved (${percentage}%).`;
-  else if (percentage >= 70) summaryText = `Good performance (${percentage}%). Review the specific scenarios below to ensure 100% textbook mastery.`;
-  else summaryText = `Needs improvement (${percentage}%). Please read the detailed textbook explanations given for each scenario below.`;
-  scoreSummary.innerText = summaryText;
+        const percentage = Math.round((score / quizData.length) * 100);
+        finalScore.innerText = `${score}`;
 
-  reviewList.innerHTML = "";
-  const prefixes = ["A", "B", "C", "D"];
+        let summaryText = "";
+        if (percentage >= 90)
+          summaryText = `Outstanding reading & analytical comprehension! Full mastery achieved (${percentage}%).`;
+        else if (percentage >= 70)
+          summaryText = `Good performance (${percentage}%). Review the specific scenarios below to ensure 100% textbook mastery.`;
+        else
+          summaryText = `Needs improvement (${percentage}%). Please read the detailed textbook explanations given for each scenario below.`;
+        scoreSummary.innerText = summaryText;
 
-  userAnswers.forEach((item, index) => {
-    const div = document.createElement("div");
-    div.className = "review-record-card";
-    
-    const userChoiceText = prefixes[item.selected] + ". " + item.options[item.selected];
-    const correctChoiceText = prefixes[item.correct] + ". " + item.options[item.correct];
+        reviewList.innerHTML = "";
+        const prefixes = ["A", "B", "C", "D"];
 
-    div.innerHTML = `
+        userAnswers.forEach((item, index) => {
+          const div = document.createElement("div");
+          div.className = "review-record-card";
+
+          const userChoiceText =
+            prefixes[item.selected] + ". " + item.options[item.selected];
+          const correctChoiceText =
+            prefixes[item.correct] + ". " + item.options[item.correct];
+
+          div.innerHTML = `
       <div class="review-passage-quote"><i class="bi bi-quote"></i> "${item.passage}"</div>
       <div class="record-q-head">
         <span>${index + 1}. ${item.question}</span>
-        <span class="${item.isCorrect ? 'text-green' : 'text-red'}">
+        <span class="${item.isCorrect ? "text-green" : "text-red"}">
           ${item.isCorrect ? '<i class="bi bi-check-lg"></i> Correct' : '<i class="bi bi-x-lg"></i> Incorrect'}
         </span>
       </div>
       <div class="record-row">
-        <strong>Your Answer:</strong> <span class="${item.isCorrect ? 'text-green' : 'text-red'}">${userChoiceText}</span>
+        <strong>Your Answer:</strong> <span class="${item.isCorrect ? "text-green" : "text-red"}">${userChoiceText}</span>
       </div>
-      ${!item.isCorrect ? `<div class="record-row"><strong>Correct Answer:</strong> <span class="text-green">${correctChoiceText}</span></div>` : ''}
+      ${!item.isCorrect ? `<div class="record-row"><strong>Correct Answer:</strong> <span class="text-green">${correctChoiceText}</span></div>` : ""}
       <div class="record-row" style="color: var(--text-muted); margin-top: 8px;">
         <strong>Textbook Rationale:</strong> ${item.reason}
       </div>
     `;
-    reviewList.appendChild(div);
-  });
-}
+          reviewList.appendChild(div);
+        });
+      }
 
-// Initialize Exam 4
-startNewExam();
-</script>
-</body>
+      // Initialize Exam 4
+      startNewExam();
+    </script>
+  </body>
 </html>
