@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam 5 - CBSE Class 10 AI Assessment | Unit 3: ICT Skills-II (Mixed 40 MCQs)</title>
+  
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --bg-black: #000000;
+      --bg-surface: #0a0a0a;
+      --bg-card: #0d0d0d;
+      --card-border: rgba(255, 255, 255, 0.14);
+      --card-border-hover: #38bdf8;
+      --passage-bg: #121212;
+      --text-white: #ffffff;
+      --text-main: #ededed;
+      --text-muted: #888888;
+      --accent-cyan: #38bdf8;
+      --accent-purple: #a855f7;
+      --accent-emerald: #10b981;
+      --correct: #22c55e;
+      --correct-bg: rgba(34, 197, 94, 0.12);
+      --correct-border: #22c55e;
+      --incorrect: #ef4444;
+      --incorrect-bg: rgba(239, 68, 68, 0.12);
+      --incorrect-border: #ef4444;
+      --option-bg: #0f0f0f;
+      --option-hover: #181818;
+    }
+
+    /* ZERO BORDER RADIUS ENFORCED GLOBALLY */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        linear-gradient(to bottom, #000000 0%, #050505 100%);
+      background-attachment: fixed;
+    }
+
+    /* Top Announcement Banner */
+    .top-banner {
+      background: linear-gradient(90deg, #10b981 0%, #06b6d4 50%, #6366f1 100%);
+      color: #000000;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .top-banner .badge-pill {
+      background: #000000;
+      color: #ffffff;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* Navigation Bar */
+    .site-nav {
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-white);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-mark {
+      background: #ffffff;
+      color: #000000;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    /* Header Nav Tabs */
+    .nav-links-menu {
+      display: flex;
+      align-items: center;
+      background: #0f0f0f;
+      padding: 3px;
+      border: 1px solid var(--card-border);
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      transition: all 0.15s ease-in-out;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-item-link:hover {
+      color: var(--text-white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-item-link.active {
+      background: #ffffff;
+      color: #000000;
+      font-weight: 700;
+    }
+
+    .nav-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .status-pill {
+      background: transparent;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #4ade80;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-indicator-dot {
+      width: 7px;
+      height: 7px;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    /* Main Container Workspace */
+    .page-main-wrap {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .exam-sharp-card {
+      width: 100%;
+      max-width: 900px;
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+      position: relative;
+    }
+
+    .exam-top-meta {
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 18px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pill-tags-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .tag-sharp {
+      background: #141414;
+      color: var(--accent-cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tag-sharp-mix {
+      background: #141414;
+      color: var(--accent-purple);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .progress-count-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: #1a1a1a;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8 0%, #a855f7 100%);
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Passage Box (Zero Radius) */
+    .passage-block {
+      display: none;
+      background: var(--passage-bg);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--accent-cyan);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .passage-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 800;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .passage-quote {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #f1f5f9;
+      font-style: italic;
+    }
+
+    /* Question & Option Cards */
+    .question-headline {
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.55;
+      margin-bottom: 24px;
+      letter-spacing: -0.3px;
+      color: var(--text-white);
+    }
+
+    .options-stack {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .option-card-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 16px 20px;
+      background: var(--option-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-card-btn:hover:not(:disabled) {
+      background: var(--option-hover);
+      border-color: #ffffff;
+    }
+
+    .option-card-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.95;
+    }
+
+    .opt-content-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .opt-key-prefix {
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      color: #ffffff;
+      background: #1c1c1c;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .option-card-btn.correct-choice {
+      background: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: #86efac;
+    }
+
+    .option-card-btn.correct-choice .opt-key-prefix {
+      background: #22c55e;
+      color: #000000;
+      border-color: #22c55e;
+    }
+
+    .option-card-btn.incorrect-choice {
+      background: var(--incorrect-bg) !important;
+      border-color: var(--incorrect-border) !important;
+      color: #fca5a5;
+    }
+
+    .option-card-btn.incorrect-choice .opt-key-prefix {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+    }
+
+    .opt-status-icon {
+      font-size: 1.3rem;
+    }
+
+    /* Explanation Notification Box */
+    .explanation-callout {
+      display: none;
+      padding: 18px 22px;
+      border: 1px solid transparent;
+      margin-bottom: 26px;
+      line-height: 1.6;
+      font-size: 0.96rem;
+    }
+
+    .explanation-callout.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      border-left: 5px solid var(--correct);
+    }
+
+    .explanation-callout.incorrect {
+      background: var(--incorrect-bg);
+      border-color: var(--incorrect-border);
+      border-left: 5px solid var(--incorrect);
+    }
+
+    .callout-header {
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Sharp CTA Buttons */
+    .controls-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-action-cta {
+      padding: 14px 34px;
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #ffffff;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-action-cta:hover:not(:disabled) {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .btn-action-cta:disabled {
+      background: #181818;
+      color: var(--text-muted);
+      border-color: #222222;
+      cursor: not-allowed;
+    }
+
+    /* Result Dashboard */
+    #result-dashboard {
+      display: none;
+    }
+
+    .score-hero-banner {
+      text-align: center;
+      padding: 36px 20px;
+      background: #0a0a0a;
+      border: 1px solid var(--card-border);
+      margin-bottom: 36px;
+    }
+
+    .score-big-metric {
+      font-size: 4rem;
+      font-weight: 900;
+      letter-spacing: -2px;
+      color: #ffffff;
+      margin: 10px 0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .score-big-metric span {
+      color: var(--accent-cyan);
+    }
+
+    .review-record-card {
+      padding: 22px 24px;
+      background: #0d0d0d;
+      border: 1px solid var(--card-border);
+      margin-bottom: 18px;
+    }
+
+    .review-passage-quote {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      font-style: italic;
+      border-left: 3px solid var(--accent-cyan);
+      padding-left: 12px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .record-q-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .record-row {
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+    }
+
+    .text-green { color: var(--correct); font-weight: 700; }
+    .text-red { color: var(--incorrect); font-weight: 700; }
+
+    @media (max-width: 768px) {
+      .site-nav {
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px 20px;
+      }
+      .nav-links-menu {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .nav-item-link {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+      }
+      .exam-sharp-card {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Strip -->
+  <div class="top-banner">
+    <span><i class="bi bi-hdd-network-fill"></i> CBSE CLASS 10 ARTIFICIAL INTELLIGENCE • UNIT 3: ICT SKILLS-II</span>
+    <span class="badge-pill">40 MIXED QUESTIONS</span>
+  </div>
+
+  <!-- Navbar with Inter-Page Navigation -->
+  <nav class="site-nav">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-mark"><i class="bi bi-terminal-fill"></i></div>
+      <span>AI Exam Suite</span>
+    </a>
+
+    <!-- Header Navigation Links -->
+    <div class="nav-links-menu">
+      <a href="index.html" class="nav-item-link">
+        <i class="bi bi-1-circle"></i> Exam 1
+      </a>
+      <a href="Exam2.html" class="nav-item-link">
+        <i class="bi bi-2-circle"></i> Exam 2
+      </a>
+      <a href="Exam3.html" class="nav-item-link">
+        <i class="bi bi-3-circle"></i> Exam 3
+      </a>
+      <a href="Exam4.html" class="nav-item-link">
+        <i class="bi bi-4-circle"></i> Exam 4
+      </a>
+      <a href="Exam5.html" class="nav-item-link active">
+        <i class="bi bi-5-circle-fill"></i> Exam 5
+      </a>
+      <a href="Homework.html" class="nav-item-link">
+        <i class="bi bi-pencil-square"></i> Homework
+      </a>
+    </div>
+
+    <div class="nav-actions-right">
+      <div class="status-pill">
+        <span class="status-indicator-dot"></span> Online
+      </div>
+    </div>
+  </nav>
+
+  <!-- Content Workspace -->
+  <div class="page-main-wrap">
+    <div class="exam-sharp-card">
+      
+      <!-- Quiz Workspace -->
+      <div id="quiz-workspace">
+        <div class="exam-top-meta">
+          <div class="meta-row">
+            <div class="pill-tags-group">
+              <span class="tag-sharp"><i class="bi bi-laptop"></i> Unit 3: ICT Skills-II</span>
+              <span class="tag-sharp-mix"><i class="bi bi-shuffle"></i> 40 Mixed Questions</span>
+            </div>
+            <span class="progress-count-text" id="progress-count">Q 01 / 40</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-bar"></div>
+          </div>
+        </div>
+
+        <main>
+          <!-- Dynamic Passage Box -->
+          <div class="passage-block" id="passage-container">
+            <div class="passage-label"><i class="bi bi-quote"></i> Read the Passage / Case Scenario:</div>
+            <div class="passage-quote" id="passage-text"></div>
+          </div>
+
+          <!-- Question -->
+          <div class="question-headline" id="question-text">Loading question...</div>
+          
+          <!-- Options Stack -->
+          <div class="options-stack" id="options-container"></div>
+          
+          <!-- Explanation -->
+          <div class="explanation-callout" id="explanation-box"></div>
+          
+          <!-- CTA Action -->
+          <div class="controls-footer">
+            <button class="btn-action-cta" id="next-btn" disabled>
+              <span>Next Question</span> <i class="bi bi-arrow-right" style="font-size: 1.1rem;"></i>
+            </button>
+          </div>
+        </main>
+      </div>
+
+      <!-- Result Dashboard -->
+      <div id="result-dashboard">
+        <div class="score-hero-banner">
+          <h2 style="font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">Assessment Completed</h2>
+          <div class="score-big-metric"><span id="final-score">0</span> / 40</div>
+          <p id="score-summary" style="color: var(--text-muted); font-size: 1.05rem;"></p>
+        </div>
+
+        <h3 style="margin-bottom: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px;">
+          <i class="bi bi-card-checklist" style="color: var(--accent-cyan);"></i> Comprehensive Performance Review
+        </h3>
+        <div id="review-list"></div>
+
+        <div class="controls-footer" style="margin-top: 28px;">
+          <button class="btn-action-cta" onclick="startNewExam()">
+            <i class="bi bi-arrow-clockwise"></i> Retake Exam
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+// 40 High-Yield Questions for CBSE Class 10 AI Unit 3: ICT Skills-II (25 Direct + 15 Case-Based)
+const masterQuizData = [
+  // --- PART 1: DIRECT TEXTBOOK MCQS (25 Questions) ---
+  {
+    passage: null,
+    q: "Which system software acts as an intermediary interface between computer hardware and user application software?",
+    options: ["Operating System (OS)", "Compiler", "Web Browser", "Text Editor"],
+    correct: 0,
+    reason: "An Operating System (OS) is the primary system software that manages hardware resources, memory, files, and coordinates software applications."
+  },
+  {
+    passage: null,
+    q: "Which of the following is an example of an open-source, freely distributable Operating System?",
+    options: ["Microsoft Windows 11", "Linux (Ubuntu)", "Apple macOS", "Apple iOS"],
+    correct: 1,
+    reason: "Linux is open-source software whose source code is freely available to the public to use, modify, and distribute."
+  },
+  {
+    passage: null,
+    q: "An interface where a user interacts with the computer by clicking graphic icons, menus, and visual buttons is called:",
+    options: ["CLI (Command Line Interface)", "GUI (Graphical User Interface)", "API (Application Programming Interface)", "BIOS"],
+    correct: 1,
+    reason: "A Graphical User Interface (GUI) allows users to interact with electronic devices through visual icons and audio indicators rather than text-based commands."
+  },
+  {
+    passage: null,
+    q: "What does a file extension (e.g., '.py', '.docx', '.png') indicate to the Operating System?",
+    options: [
+      "The physical storage size of the hard disk",
+      "The format of the file and the default application used to open it",
+      "The name of the user who logged into Windows",
+      "The internet bandwidth required to download it"
+    ],
+    correct: 1,
+    reason: "A file extension is a suffix at the end of a filename that indicates the file format and tells the OS which program can read it."
+  },
+  {
+    passage: null,
+    q: "In Microsoft Windows, which keyboard shortcut deletes a selected file permanently without sending it to the Recycle Bin?",
+    options: ["Ctrl + Delete", "Shift + Delete", "Alt + Delete", "Ctrl + Shift + D"],
+    correct: 1,
+    reason: "Pressing 'Shift + Delete' permanently removes a file or folder from the storage drive, bypassing the Recycle Bin."
+  },
+  {
+    passage: null,
+    q: "What is the primary function of the 'Disk Defragmenter' utility tool in Windows?",
+    options: [
+      "To permanently delete all infected malware files",
+      "To rearrange fragmented pieces of files into contiguous sectors on a hard drive for faster data access",
+      "To format the operating system completely",
+      "To compress images and videos for email attachments"
+    ],
+    correct: 1,
+    reason: "Disk Defragmentation consolidates fragmented files on hard disk drives so that file clusters are contiguous, speeding up read/write performance."
+  },
+  {
+    passage: null,
+    q: "Which built-in system maintenance tool identifies and deletes temporary files, thumbnail cache, and emptied Recycle Bin data to free storage?",
+    options: ["Disk Cleanup", "Task Manager", "Device Manager", "Control Panel"],
+    correct: 0,
+    reason: "Disk Cleanup is a Windows maintenance utility that searches for files that are no longer of any use and allows safe removal to reclaim disk space."
+  },
+  {
+    passage: null,
+    q: "A type of malicious software that requires a host file/program and human action (like executing an infected file) to replicate is a:",
+    options: ["Computer Virus", "Worm", "Trojan Horse", "Firewall"],
+    correct: 0,
+    reason: "A computer virus is malware that attaches itself to legitimate executable programs and relies on human execution to replicate and spread."
+  },
+  {
+    passage: null,
+    q: "How does a 'Computer Worm' differ fundamentally from a traditional 'Computer Virus'?",
+    options: [
+      "Worms are completely harmless to computer networks",
+      "Worms can self-replicate and spread automatically across networks without requiring a host file or human intervention",
+      "Worms can only infect smartphones via Bluetooth",
+      "Worms cannot consume network bandwidth"
+    ],
+    correct: 1,
+    reason: "Unlike viruses, worms are standalone programs that automatically replicate and propagate across networks without needing a host program or human execution."
+  },
+  {
+    passage: null,
+    q: "Malware that pretends to be a helpful or legitimate utility (like a free game or media player) while secretly granting backdoor access to attackers is a:",
+    options: ["Trojan Horse", "Adware", "Spam", "Firewall"],
+    correct: 0,
+    reason: "A Trojan Horse disguises itself as legitimate or useful software to trick users into installing it, thereby creating a backdoor vulnerability."
+  },
+  {
+    passage: null,
+    q: "Software that secretly records user activities, internet browsing history, and keystrokes without authorization is known as:",
+    options: ["Spyware", "Freeware", "Shareware", "Firmware"],
+    correct: 0,
+    reason: "Spyware secretly monitors user behavior, collects sensitive information (passwords, banking details), and transmits it to unauthorized third parties."
+  },
+  {
+    passage: null,
+    q: "Unwanted software designed to throw intrusive pop-up advertisements on your desktop screen is classified as:",
+    options: ["Adware", "Worm", "Ransomware", "Compiler"],
+    correct: 0,
+    reason: "Adware automatically displays, renders, or downloads unwanted advertising materials to a user's computer screen."
+  },
+  {
+    passage: null,
+    q: "The fraudulent practice of sending fake emails disguised as legitimate institutions (like banks) to steal passwords and credit card data is termed:",
+    options: ["Phishing", "Spamming", "Defragmenting", "Overclocking"],
+    correct: 0,
+    reason: "Phishing is a social engineering attack where fraudsters impersonate trustworthy entities to deceive victims into revealing sensitive credentials."
+  },
+  {
+    passage: null,
+    q: "Unsolicited, commercial bulk emails sent simultaneously to thousands of recipients are called:",
+    options: ["Spam", "Spoof", "Trojan", "Cache"],
+    correct: 0,
+    reason: "Spam refers to irrelevant or unsolicited commercial messages sent over the internet to a large number of users."
+  },
+  {
+    passage: null,
+    q: "A network security system that monitors and filters incoming and outgoing network traffic based on predetermined security rules is a:",
+    options: ["Firewall", "Router", "Modem", "Repeater"],
+    correct: 0,
+    reason: "A Firewall acts as a barrier between a trusted internal network and untrusted outside networks (like the Internet) to block unauthorized traffic."
+  },
+  {
+    passage: null,
+    q: "Why is it critical to keep an Antivirus program's 'Virus Definition / Signature Database' updated regularly?",
+    options: [
+      "To prevent the computer monitor from scratching",
+      "To enable the antivirus engine to recognize and neutralize brand-new viruses and emerging threats",
+      "To increase the download speed of the Wi-Fi router",
+      "To delete user passwords automatically"
+    ],
+    correct: 1,
+    reason: "Antivirus software relies on signature databases to identify malware. Regular updates ensure detection of newly developed viruses and malware variants."
+  },
+  {
+    passage: null,
+    q: "Which folder path in Windows contains temporary files created by active applications that can be safely cleared to improve speed?",
+    options: ["%temp%", "C:\Windows\System32\Drivers", "C:\Program Files", "C:\Boot"],
+    correct: 0,
+    reason: "Typing '%temp%' in the Run dialog opens the user's temporary folder, where cached application data can be cleared safely."
+  },
+  {
+    passage: null,
+    q: "Which of the following represents the strongest, most resilient password according to security standards?",
+    options: ["Password@123", "Amit#2026!XyZ", "12345678", "mybirthday99"],
+    correct: 1,
+    reason: "A strong password combines uppercase letters, lowercase letters, numbers, and special symbols, avoiding predictable dictionary words or simple sequences."
+  },
+  {
+    passage: null,
+    q: "The horizontal bar typically located at the bottom of the Windows desktop containing the Start menu, active app icons, and notification area is the:",
+    options: ["Taskbar", "Title Bar", "Scroll Bar", "Formula Bar"],
+    correct: 0,
+    reason: "The Taskbar provides quick access to active programs, the Start menu, pinned applications, and system status icons (clock, volume, network)."
+  },
+  {
+    passage: null,
+    q: "Small text files saved on your computer by websites to store preferences, login session IDs, and browsing history are:",
+    options: ["Cookies", "Applets", "Trojans", "Macros"],
+    correct: 0,
+    reason: "Cookies are small blocks of data created by a web server while a user is browsing a website, placed on the user's computer by the web browser."
+  },
+  {
+    passage: null,
+    q: "Why should you always use the 'Safely Remove Hardware and Eject Media' option before disconnecting a USB flash drive?",
+    options: [
+      "To charge the USB flash drive battery",
+      "To ensure all write operations are finished and prevent file corruption",
+      "To delete all viruses on the USB flash drive automatically",
+      "To format the USB drive into NTFS"
+    ],
+    correct: 1,
+    reason: "Ejecting properly ensures that any cached data in the write queue has finished saving, protecting the drive from file system corruption."
+  },
+  {
+    passage: null,
+    q: "Creating duplicate copies of critical files and storing them on an external hard drive or cloud storage is called:",
+    options: ["Data Backup", "Data Mining", "Data Normalization", "Data Scraping"],
+    correct: 0,
+    reason: "A Data Backup is a copy of computer data taken and stored elsewhere so that it may be used to restore the original after a data loss event."
+  },
+  {
+    passage: null,
+    q: "Which protocol prefix in a web address indicates that the data exchanged between your browser and the website is encrypted securely?",
+    options: ["https://", "http://", "ftp://", "smtp://"],
+    correct: 0,
+    reason: "HTTPS (Hypertext Transfer Protocol Secure) encrypts data in transit using TLS/SSL protocols to prevent eavesdropping and interception."
+  },
+  {
+    passage: null,
+    q: "Why should you avoid keeping a laptop directly on a soft blanket or bed while running heavy computational tasks?",
+    options: [
+      "It can block the air cooling intake vents and cause the CPU to overheat",
+      "It discharges the Wi-Fi signal",
+      "It corrupts the operating system registry files",
+      "It permanently deletes desktop shortcuts"
+    ],
+    correct: 0,
+    reason: "Soft surfaces block ventilation grilles underneath the laptop, preventing heat dissipation and leading to thermal throttling or hardware damage."
+  },
+  {
+    passage: null,
+    q: "What is the primary function of the 'System Tray' (Notification Area) on the Windows Taskbar?",
+    options: [
+      "To show background system services like Clock, Network status, Volume, and Antivirus status",
+      "To edit Python source code",
+      "To browse the web without an internet connection",
+      "To create new disk partitions"
+    ],
+    correct: 0,
+    reason: "The System Tray (notification area) displays background system utilities, the clock, network connection status, and active system alerts."
+  },
+
+  // --- PART 2: CASE-BASED & SCENARIO MCQS (15 Questions) ---
+  {
+    passage: "Rohan receives an urgent email with the subject line 'Your Bank Account Will Be Blocked in 24 Hours! Click Here to Verify Your Password'. The link takes him to a website that looks identical to his bank's login page, but the URL is 'www.secure-bank-verify-login.xyz'.",
+    q: "Which form of cyber attack is being attempted on Rohan?",
+    options: ["Phishing Attack", "Disk Defragmentation", "Trojan Backdoor", "Operating System Glitch"],
+    correct: 0,
+    reason: "Phishing uses deceptive spoofed emails and fake look-alike URLs to steal personal login credentials and sensitive financial data."
+  },
+  {
+    passage: "Sunita downloads a free 'Video Game Patch' from an unverified public forum. Immediately after double-clicking the installer, her computer starts behaving erratically, files are deleted, and an unknown hacker gains remote administrator control.",
+    q: "What type of malware was disguised inside the video game patch?",
+    options: ["Trojan Horse", "Disk Cleanup Utility", "Open-Source Operating System", "Spam Filter"],
+    correct: 0,
+    reason: "A Trojan Horse masquerades as a desirable program (like a game or patch) to deceive the user into running malicious code."
+  },
+  {
+    passage: "In a school computer laboratory, a single student plugs in an infected USB drive. Within 30 minutes, without any student opening files, the malware spreads across all 40 connected computers over the local area network, consuming all network bandwidth.",
+    q: "Which specific malware category is characterized by this automated self-propagation across networks?",
+    options: ["Computer Worm", "Adware", "CLI Script", "Desktop Widget"],
+    correct: 0,
+    reason: "A Computer Worm replicates independently across network connections without needing a human to execute an infected host file."
+  },
+  {
+    passage: "While studying on his laptop, Kabir notices that his computer is running sluggishly, the fan is spinning at maximum speed making a loud whining sound, and the bottom base is burning hot to the touch.",
+    q: "Which physical maintenance practice should Kabir immediately perform?",
+    options: [
+      "Clean out accumulated dust from cooling vents and place the laptop on a hard, flat surface",
+      "Format the entire hard drive using command prompt",
+      "Delete all browser bookmarks",
+      "Install multiple operating systems simultaneously"
+    ],
+    correct: 0,
+    reason: "Accumulated dust in the heat sink and fan vents restricts airflow, causing thermal buildup, high fan noise, and performance throttling."
+  },
+  {
+    passage: "Neha has 80 project files scattered in a single folder containing Python scripts (.py), documentation (.docx), datasets (.csv), and charts (.png). She needs to group all Python coding files together quickly.",
+    q: "How should Neha sort the files in File Explorer to accomplish this in one click?",
+    options: ["Sort by 'Type'", "Sort by 'Size'", "Sort by 'Date Modified'", "Sort by 'Author'"],
+    correct: 0,
+    reason: "Sorting by 'Type' groups files alphabetically by their file extension and format, placing all files of the same format next to each other."
+  },
+  {
+    passage: "While cleaning up his desktop, Dev accidentally deletes his final AI Term Project folder. He realizes his mistake immediately and needs to recover the files intact.",
+    q: "What should Dev do to recover his project folder?",
+    options: [
+      "Open the Recycle Bin, locate the deleted folder, right-click and choose 'Restore'",
+      "Re-install Windows from a bootable USB",
+      "Run Disk Defragmenter",
+      "Delete the temporary '%temp%' directory"
+    ],
+    correct: 0,
+    reason: "Deleted files are temporarily held in the Recycle Bin and can be restored to their original location with a single click."
+  },
+  {
+    passage: "A cyber forensic investigator discovers that an attacker was able to capture a corporate executive's banking passwords by secretly intercepting every keyboard keystroke typed on the computer.",
+    q: "Which malicious surveillance program was installed on the executive's computer?",
+    options: ["Spyware / Keylogger", "Adware", "Firewall", "Disk Cleanup"],
+    correct: 0,
+    reason: "A Keylogger is a type of spyware that secretly records all keystrokes typed on a keyboard to capture usernames, passwords, and private data."
+  },
+  {
+    passage: "Tanmay's traditional mechanical hard drive (HDD) has become extremely slow over the last two years. Opening a 200 MB dataset now takes 4 minutes because file fragments are scattered across distant sectors of the disk platter.",
+    q: "Which system maintenance utility should Tanmay run to speed up file access?",
+    options: ["Disk Defragmenter", "Recycle Bin Emptying", "Display Calibrator", "Task Scheduler"],
+    correct: 0,
+    reason: "Disk Defragmenter reorganizes scattered data on magnetic hard drives into contiguous blocks, allowing the read head to access files much faster."
+  },
+  {
+    passage: "An enterprise network administrator sets up a security boundary that blocks all incoming traffic on Port 8080 from unrecognized external internet addresses to prevent unauthorized intrusion into the company server.",
+    q: "Which security tool is the administrator configuring?",
+    options: ["Firewall", "Web Browser", "Text Editor", "Disk Cleanup"],
+    correct: 0,
+    reason: "A Firewall filters network packets based on configured security rules and port numbers to block unauthorized access."
+  },
+  {
+    passage: "While browsing an online gaming site, Ankit's screen is flooded with 15 uncontrollable pop-up windows promoting online betting apps and dubious diet pills every few seconds, even after closing his browser.",
+    q: "What specific form of software is causing these unwanted advertisement pop-ups?",
+    options: ["Adware", "Antivirus", "Operating System GUI", "CLI Terminal"],
+    correct: 0,
+    reason: "Adware is unwanted software programmed to automatically display intrusive, continuous advertisements and pop-ups on a user's screen."
+  },
+  {
+    passage: "Priya creates a password 'priya123' for her online student portal. Her computer teacher warns her that this password can be cracked within seconds by automated dictionary attack tools.",
+    q: "Why is Priya's password considered highly insecure?",
+    options: [
+      "It uses a predictable personal name and sequential numbers without uppercase letters or special characters",
+      "It is too long and complex for the server",
+      "It contains too many symbols",
+      "It was typed in a web browser"
+    ],
+    correct: 0,
+    reason: "Weak passwords based on common names and simple number sequences are vulnerable to automated dictionary and brute-force attacks."
+  },
+  {
+    passage: "Before sending his laptop to a service repair center to replace a broken hinge, Karan copies all his school projects, family photographs, and personal documents to an external encrypted hard drive and verifies the copy.",
+    q: "Which fundamental data protection measure did Karan carry out?",
+    options: ["Data Backup", "Data Defragmentation", "Data Normalization", "Data Scraping"],
+    correct: 0,
+    reason: "Creating a verified secondary copy of important files (Data Backup) ensures that data is safe in case of accidental hardware loss or repair damage."
+  },
+  {
+    passage: "A student receives a 'Low Disk Space' notification on their 'C:' drive. They want to safely clear accumulated thumbnail caches, temporary internet files, and old installation logs without deleting their personal documents or installed applications.",
+    q: "Which built-in Windows utility should the student execute?",
+    options: ["Disk Cleanup", "Format C:", "Command Prompt CLI", "Task Manager"],
+    correct: 0,
+    reason: "Disk Cleanup specifically scans for temporary cache files, download archives, and system log leftovers and deletes them safely without affecting personal user files."
+  },
+  {
+    passage: "An employee's computer is infected by a new variant of malware that was released onto the internet this morning. The employee's antivirus software failed to detect it because the computer had not been connected to the internet to receive updates for over 8 months.",
+    q: "Why did the installed antivirus fail to detect the newly released malware?",
+    options: [
+      "The virus definition / signature database was severely outdated",
+      "The computer screen brightness was too low",
+      "The user had too many icons on the desktop",
+      "The taskbar was locked"
+    ],
+    correct: 0,
+    reason: "Antivirus software needs up-to-date virus definition files to identify the signatures of newly created and evolving malware variants."
+  },
+  {
+    passage: "A programmer working on an Ubuntu Linux server needs to manage files, configure permissions, and run scripts on a remote machine without a display monitor using keyboard text commands exclusively.",
+    q: "Which type of user interface is the programmer interacting with?",
+    options: [
+      "CLI (Command Line Interface)",
+      "GUI (Graphical User Interface)",
+      "VUI (Voice User Interface)",
+      "Touch User Interface"
+    ],
+    correct: 0,
+    reason: "A Command Line Interface (CLI) allows users to issue text-based commands directly to the operating system without graphical menus or windows."
+  }
+];
+
+// Fisher-Yates (Knuth) Shuffle Algorithm
+function shuffleQuestions(array) {
+  const shuffled = JSON.parse(JSON.stringify(array));
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+let quizData = [];
+let currentIndex = 0;
+let score = 0;
+let userAnswers = [];
+
+const progressCount = document.getElementById("progress-count");
+const progressBar = document.getElementById("progress-bar");
+const passageContainer = document.getElementById("passage-container");
+const passageText = document.getElementById("passage-text");
+const questionText = document.getElementById("question-text");
+const optionsContainer = document.getElementById("options-container");
+const explanationBox = document.getElementById("explanation-box");
+const nextBtn = document.getElementById("next-btn");
+
+const quizWorkspace = document.getElementById("quiz-workspace");
+const resultDashboard = document.getElementById("result-dashboard");
+const finalScore = document.getElementById("final-score");
+const scoreSummary = document.getElementById("score-summary");
+const reviewList = document.getElementById("review-list");
+
+function startNewExam() {
+  quizData = shuffleQuestions(masterQuizData);
+  currentIndex = 0;
+  score = 0;
+  userAnswers = [];
+  
+  resultDashboard.style.display = "none";
+  quizWorkspace.style.display = "block";
+  nextBtn.innerHTML = `<span>Next Question</span> <i class="bi bi-arrow-right" style="font-size: 1.1rem;"></i>`;
+  
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const currentQ = quizData[currentIndex];
+  
+  const numStr = (currentIndex + 1).toString().padStart(2, '0');
+  progressCount.innerText = `Q ${numStr} / ${quizData.length}`;
+  progressBar.style.width = `${((currentIndex) / quizData.length) * 100}%`;
+  
+  // Mixed rendering: Show passage only if present
+  if (currentQ.passage && currentQ.passage.trim() !== "") {
+    passageContainer.style.display = "block";
+    passageText.innerText = `"${currentQ.passage}"`;
+  } else {
+    passageContainer.style.display = "none";
+  }
+
+  questionText.innerText = `${currentIndex + 1}. ${currentQ.q}`;
+  
+  optionsContainer.innerHTML = "";
+  explanationBox.style.display = "none";
+  explanationBox.className = "explanation-callout";
+  nextBtn.disabled = true;
+
+  const prefixes = ["A", "B", "C", "D"];
+  currentQ.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-card-btn";
+    btn.innerHTML = `
+      <div class="opt-content-left">
+        <span class="opt-key-prefix">${prefixes[idx]}</span>
+        <span>${opt}</span>
+      </div>
+      <span class="opt-status-icon" id="opt-icon-${idx}"></span>
+    `;
+    btn.onclick = () => selectOption(idx);
+    optionsContainer.appendChild(btn);
+  });
+}
+
+function selectOption(selectedIdx) {
+  const currentQ = quizData[currentIndex];
+  const buttons = optionsContainer.querySelectorAll(".option-card-btn");
+  
+  // Disable all options once clicked
+  buttons.forEach(btn => btn.disabled = true);
+  
+  const isCorrect = (selectedIdx === currentQ.correct);
+  userAnswers.push({
+    passage: currentQ.passage,
+    question: currentQ.q,
+    options: currentQ.options,
+    selected: selectedIdx,
+    correct: currentQ.correct,
+    reason: currentQ.reason,
+    isCorrect: isCorrect
+  });
+
+  if (isCorrect) {
+    score++;
+    buttons[selectedIdx].classList.add("correct-choice");
+    document.getElementById(`opt-icon-${selectedIdx}`).innerHTML = `<i class="bi bi-check-lg text-green"></i>`;
+    
+    explanationBox.classList.add("correct");
+    explanationBox.innerHTML = `
+      <div class="callout-header text-green">
+        <i class="bi bi-check-lg"></i> Correct Answer
+      </div>
+      <div>${currentQ.reason}</div>
+    `;
+  } else {
+    buttons[selectedIdx].classList.add("incorrect-choice");
+    document.getElementById(`opt-icon-${selectedIdx}`).innerHTML = `<i class="bi bi-x-lg text-red"></i>`;
+    
+    buttons[currentQ.correct].classList.add("correct-choice");
+    document.getElementById(`opt-icon-${currentQ.correct}`).innerHTML = `<i class="bi bi-check-lg text-green"></i>`;
+    
+    explanationBox.classList.add("incorrect");
+    explanationBox.innerHTML = `
+      <div class="callout-header text-red">
+        <i class="bi bi-x-lg"></i> Incorrect Choice
+      </div>
+      <div><strong>Correct Answer:</strong> <em>${currentQ.options[currentQ.correct]}</em></div>
+      <div style="margin-top: 4px;"><strong>Textbook Rationale:</strong> ${currentQ.reason}</div>
+    `;
+  }
+
+  explanationBox.style.display = "block";
+  nextBtn.disabled = false;
+  if (currentIndex === quizData.length - 1) {
+    nextBtn.innerHTML = `<span>View Results</span> <i class="bi bi-trophy-fill"></i>`;
+  }
+}
+
+nextBtn.onclick = () => {
+  if (currentIndex < quizData.length - 1) {
+    currentIndex++;
+    loadQuestion();
+  } else {
+    showResults();
+  }
+};
+
+function showResults() {
+  quizWorkspace.style.display = "none";
+  resultDashboard.style.display = "block";
+
+  const percentage = Math.round((score / quizData.length) * 100);
+  finalScore.innerText = `${score}`;
+  
+  let summaryText = "";
+  if (percentage >= 90) summaryText = `Outstanding mastery of Unit 3: ICT Skills-II! (${percentage}%).`;
+  else if (percentage >= 70) summaryText = `Good performance (${percentage}%). Review the questions below to achieve 100%.`;
+  else summaryText = `Needs revision (${percentage}%). Please review Operating Systems, security threats, and system maintenance.`;
+  scoreSummary.innerText = summaryText;
+
+  reviewList.innerHTML = "";
+  const prefixes = ["A", "B", "C", "D"];
+
+  userAnswers.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "review-record-card";
+    
+    const userChoiceText = prefixes[item.selected] + ". " + item.options[item.selected];
+    const correctChoiceText = prefixes[item.correct] + ". " + item.options[item.correct];
+
+    div.innerHTML = `
+      ${item.passage ? `<div class="review-passage-quote"><i class="bi bi-quote"></i> "${item.passage}"</div>` : ''}
+      <div class="record-q-head">
+        <span>${index + 1}. ${item.question}</span>
+        <span class="${item.isCorrect ? 'text-green' : 'text-red'}">
+          ${item.isCorrect ? '<i class="bi bi-check-lg"></i> Correct' : '<i class="bi bi-x-lg"></i> Incorrect'}
+        </span>
+      </div>
+      <div class="record-row">
+        <strong>Your Answer:</strong> <span class="${item.isCorrect ? 'text-green' : 'text-red'}">${userChoiceText}</span>
+      </div>
+      ${!item.isCorrect ? `<div class="record-row"><strong>Correct Answer:</strong> <span class="text-green">${correctChoiceText}</span></div>` : ''}
+      <div class="record-row" style="color: var(--text-muted); margin-top: 6px;">
+        <strong>Textbook Rationale:</strong> ${item.reason}
+      </div>
+    `;
+    reviewList.appendChild(div);
+  });
+}
+
+// Initialize Exam 5
+startNewExam();
+</script>
+</body>
+</html>
